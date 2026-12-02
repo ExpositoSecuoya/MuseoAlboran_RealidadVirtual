@@ -1,0 +1,58 @@
+# --- Unity: carpetas que Unity regenera ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Copias de recuperación de escenas que crea Unity tras un cierre inesperado
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# Capturas de pantalla de herramientas del Editor
+/[Aa]ssets/Screenshots/
+/[Aa]ssets/Screenshots.meta
+
+# --- IDE (Visual Studio, Rider, VS Code) ---
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+/.utmp/
+
+# --- Builds y paquetes ---
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-buildid.txt
+sysinfo.txt
+
+# --- Fuera del repositorio ---
+# Originales del equipo (ProRes 4444 de varios GB y el vídeo de referencia): demasiado grandes
+# para GitHub, incluso con LFS. Se comparten aparte; ver README.
+/VideosOriginales/
+
+# Ajustes locales de Claude Code
+/.claude/settings.local.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini

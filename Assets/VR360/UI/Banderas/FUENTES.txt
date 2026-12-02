@@ -1,0 +1,3 @@
+Banderas del menú de pompas.
+- bandera_es, _en (Reino Unido), _fr, _ru, _zh (China), _ja, _ko: flagcdn.com (Flagpedia), dominio público.
+- bandera_ar: bandera de la Liga Árabe, Wikimedia Commons (Flag_of_the_Arab_League.svg), dominio público.

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6816a5b27b0dad0408d2e8aa52c2ec77, type: 3}
+  m_Name: LanguageDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::VR360.LanguageDatabase
+  origenVideo: 1
+  videoClip: {fileID: 0}
+  rutaVideo: videos/Animatica_Reemplazar_Renders_v03_Comp 1.mp4
+  fuenteBase: {fileID: 11400000, guid: a0e70d685c3b4ca4c88c0c624242d19c, type: 2}
+  entradas:
+  - codigo: es
+    nombreNativo: "Espa\xF1ol"
+    audio: {fileID: 8300000, guid: 593ad969b3dce864db70facd7539c1cf, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: e326a12606afcca4cb4256c52e6be8fa, type: 3}
+    bandera: {fileID: 2800000, guid: 8fb1f9972867c4849853533fc1f068d2, type: 3}
+    textoElegir: Selecciona un idioma
+    fuente: {fileID: 0}
+    derechaAIzquierda: 0
+  - codigo: en
+    nombreNativo: English
+    audio: {fileID: 8300000, guid: 80b90987cca4b1c49816288296fbd50d, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 6ca0724f88e528645b0e07248484550a, type: 3}
+    bandera: {fileID: 2800000, guid: b41fa65849a19c3478c9f7c7d37f132e, type: 3}
+    textoElegir: Select a language
+    fuente: {fileID: 0}
+    derechaAIzquierda: 0
+  - codigo: fr
+    nombreNativo: "Fran\xE7ais"
+    audio: {fileID: 8300000, guid: d7802462c290b52439fdf6db29eec7ef, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: b8054f8e2f8bae34f94f94f49b0d0b25, type: 3}
+    bandera: {fileID: 2800000, guid: a900b168d0561204489396e28a26f705, type: 3}
+    textoElegir: Choisissez une langue
+    fuente: {fileID: 0}
+    derechaAIzquierda: 0
+  - codigo: ru
+    nombreNativo: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
+    audio: {fileID: 8300000, guid: c60009012afa83e499d55322ad95715b, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 285bd3e784eea7c45a19c093927ee86f, type: 3}
+    bandera: {fileID: 2800000, guid: cbac4fdcd66e7714ab7731ce0b64b5c1, type: 3}
+    textoElegir: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u044F\u0437\u044B\u043A"
+    fuente: {fileID: 0}
+    derechaAIzquierda: 0
+  - codigo: zh
+    nombreNativo: "\u4E2D\u6587"
+    audio: {fileID: 8300000, guid: b5c92703cc7cd9646809893aacf4ad73, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 4a467461c6da5114497690fb18e72ddc, type: 3}
+    bandera: {fileID: 2800000, guid: 6c451d146c878c1429ac24821257b02d, type: 3}
+    textoElegir: "\u8BF7\u9009\u62E9\u8BED\u8A00"
+    fuente: {fileID: 11400000, guid: 5d280e5d308487b40aee6e91a36a7b9b, type: 2}
+    derechaAIzquierda: 0
+  - codigo: ja
+    nombreNativo: "\u65E5\u672C\u8A9E"
+    audio: {fileID: 8300000, guid: 1a0f85941e57b7b449918d62ba12b100, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 8f090bd873a9a75429740795291567a0, type: 3}
+    bandera: {fileID: 2800000, guid: 99bdd6c19a707044a9f91d249b3c7521, type: 3}
+    textoElegir: "\u8A00\u8A9E\u3092\u9078\u3093\u3067\u304F\u3060\u3055\u3044"
+    fuente: {fileID: 11400000, guid: 38053d14ae50866408d696575222ceae, type: 2}
+    derechaAIzquierda: 0
+  - codigo: ko
+    nombreNativo: "\uD55C\uAD6D\uC5B4"
+    audio: {fileID: 8300000, guid: 6de6ec12bdf009540a54a8c14da5aa3c, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 217de04b2bba2de428bef8d8a3c58f85, type: 3}
+    bandera: {fileID: 2800000, guid: 6e3f22e01e8f84d43a522c714a7c88a6, type: 3}
+    textoElegir: "\uC5B8\uC5B4\uB97C \uC120\uD0DD\uD558\uC138\uC694"
+    fuente: {fileID: 11400000, guid: ba19e4f387bd79f4383672fddb346206, type: 2}
+    derechaAIzquierda: 0
+  - codigo: ar
+    nombreNativo: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629"
+    audio: {fileID: 8300000, guid: 74b3d9394760fb14d9116a34e6e91832, type: 3}
+    subtitulos: {fileID: -2323133070820297814, guid: 67e49f6e48a6ca1469ddb263452d2e88, type: 3}
+    bandera: {fileID: 2800000, guid: 69c12250bf8793e42adab4e617c390c0, type: 3}
+    textoElegir: "\u0627\u062E\u062A\u0631 \u0627\u0644\u0644\u063A\u0629"
+    fuente: {fileID: 11400000, guid: 85ae5c422808ef3459b020018d37a46e, type: 2}
+    derechaAIzquierda: 1

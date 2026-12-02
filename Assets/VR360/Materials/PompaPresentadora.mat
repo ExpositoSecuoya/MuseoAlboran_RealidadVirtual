@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PompaPresentadora
+  m_Shader: {fileID: 4800000, guid: d0586f177eb18a943be3fe712e4aa15b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _ENTORNO_360
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Entorno:
+        m_Texture: {fileID: 8400000, guid: b08618cea709e004da6a8684a0031dac, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AnchoDedo: 30
+    - _AnchuraBorde: 5
+    - _Brillo: 0.15
+    - _BrilloDedo: 1.5
+    - _BrilloSecundario: 0
+    - _CaraInterior: 0.4
+    - _Cuerpo: 0.85
+    - _CuerpoSoloBorde: 1
+    - _Deformacion: 0.05
+    - _EscalaFranjas: 1.2
+    - _EscalaRelieve: 16.3
+    - _ExposicionEntorno: 1
+    - _Fase: 0
+    - _FrecuenciaDeformacion: 2.5
+    - _HundimientoDedo: 0.12
+    - _IntensidadBorde: 0.6
+    - _Iridiscencia: 0.08
+    - _Lechoso: 0
+    - _Opacidad: 1
+    - _OpacidadCentro: 0.02
+    - _Reflejo: 0.9
+    - _Refraccion: 0.3
+    - _Relieve: 0.0048
+    - _Resplandor: 0.15
+    - _RotacionEntorno: 90
+    - _Rugosidad: 0.12
+    - _TamanoBrillo: 0.75
+    - _UsarEntorno: 1
+    - _VelocidadColor: 0.04
+    - _VelocidadDeformacion: 0.3
+    - _VelocidadRelieve: 0.5
+    m_Colors:
+    - _ColorBorde: {r: 0.7, g: 0.86, b: 1, a: 1}
+    - _ColorCuerpo: {r: 0.9, g: 0.96, b: 1, a: 1}
+    - _ColorLechoso: {r: 0.92, g: 0.96, b: 1, a: 1}
+    - _PuntoDedo: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

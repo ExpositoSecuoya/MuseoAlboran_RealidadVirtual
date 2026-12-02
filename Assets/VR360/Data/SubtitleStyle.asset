@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 406bddcbba125fc448dfc94c08bb3bc2, type: 3}
+  m_Name: SubtitleStyle
+  m_EditorClassIdentifier: Assembly-CSharp::VR360.SubtitleStyle
+  distancia: 2
+  anguloBajoMirada: 15
+  factorSeguimiento: 5
+  tamanoFuente: 56
+  anchoMaximoTexto: 1200
+  colorTexto: {r: 1, g: 1, b: 1, a: 1}
+  colorContorno: {r: 0, g: 0, b: 0, a: 0.9}
+  grosorContorno: 0.12
+  engrosamiento: 0.05
+  colorFondo: {r: 0, g: 0, b: 0, a: 1}
+  opacidadFondo: 0.6
+  margenHorizontal: 15
+  margenVertical: 8
+  duracionFundido: 0.15
