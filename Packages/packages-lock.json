@@ -17,6 +17,13 @@
       },
       "hash": "aa5fc638d623f56178d50329d9ad8c541a57fe66"
     },
+    "com.lukestilson.openvat": {
+      "version": "https://github.com/sharpen3d/openvat-unity.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "e264f863ce29d7e3e081f81daf784a1fde02a661"
+    },
     "com.meta.xr.sdk.audio": {
       "version": "209.0.0",
       "depth": 0,
