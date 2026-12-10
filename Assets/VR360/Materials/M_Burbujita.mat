@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3733651386770168699
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Burbujita
+  m_Shader: {fileID: -6465566751694194690, guid: 23f6996b827254640b476530e8f1606d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Entorno:
+        m_Texture: {fileID: 8400000, guid: b08618cea709e004da6a8684a0031dac, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionTexture:
+        m_Texture: {fileID: 8400000, guid: b08618cea709e004da6a8684a0031dac, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AnchoDedo: 30
+    - _AnchuraBorde: 5
+    - _Brillo: 0.15
+    - _BrilloDedo: 1.5
+    - _BrilloSecundario: 0
+    - _CaraInterior: 0.4
+    - _Cuerpo: 0.85
+    - _CuerpoSoloBorde: 1
+    - _Deformacion: 0
+    - _EscalaFranjas: 2.02
+    - _EscalaRelieve: 5.1
+    - _ExposicionEntorno: 1
+    - _FadeAlpha: 1
+    - _Fase: 0
+    - _FrecuenciaDeformacion: 8
+    - _HundimientoDedo: 0.12
+    - _IntensidadBorde: 0.6
+    - _Iridiscencia: 0.172
+    - _Lechoso: 0
+    - _Opacidad: 1
+    - _OpacidadCentro: 0.02
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _Reflejo: 0.9
+    - _Refraccion: 0.3
+    - _Relieve: 0.0108
+    - _Resplandor: 0.15
+    - _RotacionEntorno: 90
+    - _Rugosidad: 0.774
+    - _TamanoBrillo: 0.75
+    - _UsarEntorno: 1
+    - _VelocidadColor: 0.278
+    - _VelocidadDeformacion: 2.67
+    - _VelocidadRelieve: 0.134
+    - _XRMotionVectorsPass: 1
+    m_Colors:
+    - _ColorBorde: {r: 0.7, g: 0.86, b: 1, a: 1}
+    - _ColorCuerpo: {r: 0.9, g: 0.96, b: 1, a: 1}
+    - _ColorLechoso: {r: 0.92, g: 0.96, b: 1, a: 1}
+    - _PuntoDedo: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
