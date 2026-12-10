@@ -2747,11 +2747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestFloatingItems.FloatingItemsManager
   sourceObjects:
-  - {fileID: 1166839875}
   - {fileID: 492336328}
-  - {fileID: 165526620}
-  - {fileID: 1381505432}
-  - {fileID: 131149026}
   spawnCount: 120
   spawnBoundsExtents: {x: 1, y: 0.8, z: 1}
   colliderRadius: 1
@@ -2810,6 +2806,8 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  minScale: 0.1
+  maxScale: 2
 --- !u!1 &1381505432
 GameObject:
   m_ObjectHideFlags: 0

@@ -43,9 +43,9 @@ namespace QuestFloatingItems
         [Tooltip("Minimum speed before push velocity snaps to zero.")]
         [SerializeField] private float stopSpeedThreshold = 0.01f;
 
-        [Header("Optional Instanced Tint (Requires GPU Instancing on Material)")]
-        [SerializeField] private bool applyInstancedTint = true;
-        [SerializeField] private Gradient tintGradient;
+        [Header("Scale")]
+        [SerializeField] private float minScale = 0.7f;
+        [SerializeField] private float maxScale = 1.4f;
 
         private sealed class FloatingItemData
         {
@@ -56,7 +56,6 @@ namespace QuestFloatingItems
             public float ampX, freqX, phaseX;
             public float ampY, freqY, phaseY;
             public float ampZ, freqZ, phaseZ;
-            public Color tint;
         }
 
         private readonly List<FloatingItemData> _items = new List<FloatingItemData>(256);
@@ -103,12 +102,15 @@ namespace QuestFloatingItems
                 GameObject instance = Instantiate(template, spawnPos, Quaternion.identity, transform);
                 instance.name = $"{template.name}_Float_{i}";
 
+                float uniformScale = Random.Range(minScale, maxScale);
+                instance.transform.localScale = Vector3.one * uniformScale;
+
                 SphereCollider sphere = instance.GetComponent<SphereCollider>();
                 if (sphere == null)
                 {
                     sphere = instance.AddComponent<SphereCollider>();
                 }
-                sphere.radius = colliderRadius;
+                sphere.radius = Mathf.Max(0.0001f, uniformScale);
                 sphere.isTrigger = useTriggerCollider;
 
                 FloatingItemData data = new FloatingItemData
@@ -126,9 +128,6 @@ namespace QuestFloatingItems
                     ampZ = randomizePerItem ? zWave.amplitude * Random.Range(0.75f, 1.25f) : zWave.amplitude,
                     freqZ = randomizePerItem ? zWave.frequency * Random.Range(0.75f, 1.25f) : zWave.frequency,
                     phaseZ = randomizePerItem ? Random.Range(0f, Mathf.PI * 2f) : zWave.phaseOffset,
-                    tint = tintGradient != null && tintGradient.colorKeys.Length > 0
-                        ? tintGradient.Evaluate(Random.value)
-                        : Color.white
                 };
 
                 _items.Add(data);
@@ -265,13 +264,6 @@ namespace QuestFloatingItems
 
                 item.transform.position = currentPos;
 
-                if (applyInstancedTint && item.renderer != null)
-                {
-                    item.renderer.GetPropertyBlock(_propertyBlock);
-                    _propertyBlock.SetColor(BaseColorId, item.tint);
-                    _propertyBlock.SetColor(ColorId, item.tint);
-                    item.renderer.SetPropertyBlock(_propertyBlock);
-                }
             }
         }
 
