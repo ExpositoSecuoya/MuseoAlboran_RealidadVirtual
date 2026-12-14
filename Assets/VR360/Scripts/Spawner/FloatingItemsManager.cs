@@ -15,7 +15,8 @@ namespace QuestFloatingItems
         public enum MovementMode
         {
             SineMovement,
-            BubbleMovement
+            BubbleMovement,
+            BoidMovement
         }
 
         [System.Serializable]
@@ -25,13 +26,13 @@ namespace QuestFloatingItems
             public float frequency;
             public float phaseOffset;
         }
-        [TextArea(3, 12)]
-        [SerializeField] private string comment = "Añade aquí tu texto";
-        [Header("Spawn")]
+        //Los headers se gestionan desde Scripts/Editor/FloatinItemsManagerEditor
+
+        [TextArea(3, 5)]
+        [SerializeField] private string info = "";
+        [Tooltip("Source GameObjects/prefabs chosen in the Inspector.")]
         [SerializeField] private List<GameObject> sourceObjects = new List<GameObject>();
-        [Tooltip("Spawn objects Onstart. Otherwise, StartSpawningObjects must be called.")]
-        [SerializeField] private bool spawnOnAwake = true;
-        [Tooltip("True: Spawnea objetos continuamente usando spawnRate. False: Spawnea spawnCount número de objetos de golpe.")]
+        [Tooltip("True: spawn progressively using SpawnSingleItem() and spawnRate. False: spawn spawnCount items at once.")]
         [SerializeField] private bool constantSpawn = true;
         [Tooltip("Used when Constant Spawn is false (batch spawn count).")]
         [SerializeField] private int spawnCount = 120;
@@ -39,22 +40,13 @@ namespace QuestFloatingItems
         [SerializeField] private float spawnRate = 20f;
         [Tooltip("Optional cap when Constant Spawn is true (0 = unlimited while active).")]
         [SerializeField] private int maxActiveItems = 0;
-        [SerializeField] private Vector3 spawnBoundsExtents = new Vector3(1.5f, 0.8f, 1.5f);        
-        [SerializeField] private float colliderRadius = 0.08f;
-
-        [Header("Collisions & Deceleration")]
-        [SerializeField] private List<Transform> trackedHands = new List<Transform>();
-        [SerializeField] private float repulsionRadius = 0.15f;
-        [SerializeField] private float referenceHandSpeed = 1.5f;
-        [SerializeField] private float minPushSpeed = 0.6f;
-        [SerializeField] private float maxPushSpeed = 5.0f;
-        [SerializeField] private float deceleration = 3.5f;
-        [SerializeField] private float stopSpeedThreshold = 0.01f;
-        [SerializeField] private bool useTriggerCollider = true;
-
-        [Header("Opacity")]
         [Tooltip("Seconds an item stays alive before starting fade-out when Constant Spawn is true (0 = never expires by time).")]
         [SerializeField] private float lifetime = 6f;
+        [SerializeField] private bool spawnOnAwake = true;
+        [SerializeField] private Vector3 spawnBoundsExtents = new Vector3(1.5f, 0.8f, 1.5f);
+        [SerializeField] private float colliderRadius = 0.08f;
+        [SerializeField] private bool useTriggerCollider = true;
+
         [Tooltip("Seconds to fade _FadeAlpha from 0 to 1 on spawn.")]
         [SerializeField] private float fadeInDuration = 0.5f;
         [Tooltip("Seconds to fade _FadeAlpha from 1 to 0 on despawn.")]
@@ -62,22 +54,44 @@ namespace QuestFloatingItems
         [Tooltip("Debug helper: forces _FadeAlpha to 1 to verify material/shader visibility.")]
         [SerializeField] private bool forceFullAlpha = false;
 
-        [Header("Scale")]
         [SerializeField] private float minScale = 0.7f;
         [SerializeField] private float maxScale = 1.4f;
 
-        [Header("Movement Pattern")]
+        [Tooltip("Selects how spawned objects move over time.")]
         [SerializeField] private MovementMode movementMode = MovementMode.SineMovement;
-        [TextArea(3, 12)]
-        [SerializeField] private string MovementPattern = "Añade aquí tu texto";
-
         [Tooltip("Linear rise speed along the Y axis (units/sec) used in BubbleMovement.")]
         [SerializeField] private float bubbleRiseSpeed = 0.35f;
+
+        [Tooltip("Radius in meters used to find neighboring boids.")]
+        [SerializeField] private float boidNeighborRadius = 0.45f;
+        [Tooltip("Minimum distance in meters before separation pushes neighbors apart.")]
+        [SerializeField] private float boidSeparationRadius = 0.16f;
+        [SerializeField] private float boidSeparationWeight = 1.8f;
+        [SerializeField] private float boidAlignmentWeight = 1.0f;
+        [SerializeField] private float boidCohesionWeight = 1.0f;
+        [SerializeField] private float boidBoundsPullWeight = 2.0f;
+        [Tooltip("Base cruise speed (m/s) for boids.")]
+        [SerializeField] private float boidCruiseSpeed = 0.7f;
+        [Tooltip("Maximum speed (m/s) for boids (including hand push).")]
+        [SerializeField] private float boidMaxSpeed = 3.5f;
+        [Tooltip("How fast boids rotate toward their movement direction (deg/sec).")]
+        [SerializeField] private float boidTurnSpeed = 360f;
+        [Tooltip("Maximum allowed upward/downward pitch angle in degrees for boid movement (prevents straight up/down travel).")]
+        [Range(0f, 89f)]
+        [SerializeField] private float boidMaxPitchAngle = 30f;
+
         [SerializeField] private SineAxisSettings xWave = new SineAxisSettings { amplitude = 0.06f, frequency = 1.2f, phaseOffset = 0.5f };
         [SerializeField] private SineAxisSettings yWave = new SineAxisSettings { amplitude = 0.12f, frequency = 1.6f, phaseOffset = 0.0f };
         [SerializeField] private SineAxisSettings zWave = new SineAxisSettings { amplitude = 0.06f, frequency = 1.1f, phaseOffset = 1.1f };
         [SerializeField] private bool randomizePerItem = true;
 
+        [SerializeField] private List<Transform> trackedHands = new List<Transform>();
+        [SerializeField] private float repulsionRadius = 0.15f;
+        [SerializeField] private float referenceHandSpeed = 1.5f;
+        [SerializeField] private float minPushSpeed = 0.6f;
+        [SerializeField] private float maxPushSpeed = 5.0f;
+        [SerializeField] private float deceleration = 3.5f;
+        [SerializeField] private float stopSpeedThreshold = 0.01f;
 
         private sealed class FloatingItemData
         {
@@ -85,6 +99,7 @@ namespace QuestFloatingItems
             public Renderer[] renderers;
             public Vector3 basePosition;
             public Vector3 pushVelocity;
+            public Vector3 boidVelocity;
             public float ampX, freqX, phaseX;
             public float ampY, freqY, phaseY;
             public float ampZ, freqZ, phaseZ;
@@ -118,6 +133,7 @@ namespace QuestFloatingItems
             }
         }
 
+        [ContextMenu("Start Spawning Objects")]
         public void StartSpawningObjects()
         {
             if (sourceObjects == null || sourceObjects.Count == 0)
@@ -142,12 +158,14 @@ namespace QuestFloatingItems
             }
         }
 
+        [ContextMenu("Stop Spawning Objects")]
         public void StopRateSpawning()
         {
             _isSpawningActive = false;
             _spawnAccumulator = 0f;
         }
 
+        [ContextMenu("Despawn Objects")]
         public void DeSpawnObjects()
         {
             _isSpawningActive = false;
@@ -159,6 +177,7 @@ namespace QuestFloatingItems
             }
         }
 
+        [ContextMenu("Clear Objects")]
         public void ClearItemsImmediate()
         {
             _isSpawningActive = false;
@@ -234,11 +253,18 @@ namespace QuestFloatingItems
             {
                 sphere = instance.AddComponent<SphereCollider>();
             }
-            sphere.radius = colliderRadius / Mathf.Max(0.0001f, uniformScale);
+            //sphere.radius = colliderRadius / Mathf.Max(0.0001f, uniformScale);
+            sphere.radius = colliderRadius;
             sphere.isTrigger = useTriggerCollider;
 
             bool hasFadeIn = fadeInDuration > 0.0001f;
             float initialAlpha = hasFadeIn ? 0f : 1f;
+
+            Vector3 initialDir = Random.onUnitSphere;
+            if (initialDir.sqrMagnitude < 0.0001f)
+            {
+                initialDir = Vector3.forward;
+            }
 
             FloatingItemData data = new FloatingItemData
             {
@@ -246,6 +272,7 @@ namespace QuestFloatingItems
                 renderers = instance.GetComponentsInChildren<Renderer>(includeInactive: true),
                 basePosition = spawnPos,
                 pushVelocity = Vector3.zero,
+                boidVelocity = initialDir * Mathf.Max(0.05f, boidCruiseSpeed),
                 ampX = randomizePerItem ? xWave.amplitude * Random.Range(0.75f, 1.25f) : xWave.amplitude,
                 freqX = randomizePerItem ? xWave.frequency * Random.Range(0.75f, 1.25f) : xWave.frequency,
                 phaseX = randomizePerItem ? Random.Range(0f, Mathf.PI * 2f) : xWave.phaseOffset,
@@ -279,6 +306,9 @@ namespace QuestFloatingItems
                     return new Vector3(sx, sy, sz);
                 }
 
+                case MovementMode.BoidMovement:
+                    return Vector3.zero;
+
                 case MovementMode.SineMovement:
                 default:
                 {
@@ -286,6 +316,127 @@ namespace QuestFloatingItems
                     float sy = Mathf.Sin(time * item.freqY + item.phaseY) * item.ampY;
                     float sz = Mathf.Sin(time * item.freqZ + item.phaseZ) * item.ampZ;
                     return new Vector3(sx, sy, sz);
+                }
+            }
+        }
+
+        private void StepBoids(float dt)
+        {
+            int count = _items.Count;
+            if (count == 0)
+            {
+                return;
+            }
+
+            float neighborRadius = Mathf.Max(0.01f, boidNeighborRadius);
+            float neighborRadiusSq = neighborRadius * neighborRadius;
+            float sepRadius = Mathf.Clamp(boidSeparationRadius, 0.005f, neighborRadius);
+            float sepRadiusSq = sepRadius * sepRadius;
+
+            Vector3 center = transform.position;
+            Vector3 boundsMin = center - spawnBoundsExtents;
+            Vector3 boundsMax = center + spawnBoundsExtents;
+
+            for (int i = 0; i < count; i++)
+            {
+                FloatingItemData self = _items[i];
+                if (self.transform == null)
+                {
+                    continue;
+                }
+
+                Vector3 selfPos = self.transform.position;
+                Vector3 sepSum = Vector3.zero;
+                Vector3 alignSum = Vector3.zero;
+                Vector3 cohSum = Vector3.zero;
+                int neighborCount = 0;
+
+                for (int j = 0; j < count; j++)
+                {
+                    if (i == j)
+                    {
+                        continue;
+                    }
+
+                    FloatingItemData other = _items[j];
+                    if (other.transform == null)
+                    {
+                        continue;
+                    }
+
+                    Vector3 toOther = other.transform.position - selfPos;
+                    float distSq = toOther.sqrMagnitude;
+                    if (distSq > neighborRadiusSq || distSq < 0.000001f)
+                    {
+                        continue;
+                    }
+
+                    neighborCount++;
+                    alignSum += other.boidVelocity;
+                    cohSum += other.transform.position;
+
+                    if (distSq < sepRadiusSq)
+                    {
+                        float invDist = 1f / Mathf.Sqrt(distSq);
+                        Vector3 awayFromNeighbor = (-toOther) * invDist;
+                        sepSum += awayFromNeighbor * (1f - (1f / (invDist * sepRadius)));
+                    }
+                }
+
+                Vector3 steering = Vector3.zero;
+                if (neighborCount > 0)
+                {
+                    float invNeighbors = 1f / neighborCount;
+                    Vector3 avgHeading = (alignSum * invNeighbors).normalized;
+                    Vector3 avgCenter = cohSum * invNeighbors;
+                    Vector3 toCenterDir = (avgCenter - selfPos).normalized;
+
+                    steering += sepSum.normalized * boidSeparationWeight;
+                    steering += avgHeading * boidAlignmentWeight;
+                    steering += toCenterDir * boidCohesionWeight;
+                }
+
+                // Soft pull back inside spawnBoundsExtents
+                Vector3 boundsPull = Vector3.zero;
+                if (selfPos.x < boundsMin.x) boundsPull.x = boundsMin.x - selfPos.x;
+                else if (selfPos.x > boundsMax.x) boundsPull.x = boundsMax.x - selfPos.x;
+
+                if (selfPos.y < boundsMin.y) boundsPull.y = boundsMin.y - selfPos.y;
+                else if (selfPos.y > boundsMax.y) boundsPull.y = boundsMax.y - selfPos.y;
+
+                if (selfPos.z < boundsMin.z) boundsPull.z = boundsMin.z - selfPos.z;
+                else if (selfPos.z > boundsMax.z) boundsPull.z = boundsMax.z - selfPos.z;
+
+                steering += boundsPull * boidBoundsPullWeight;
+
+                Vector3 desiredVel = self.boidVelocity + steering * dt;
+                if (desiredVel.sqrMagnitude < 0.0001f)
+                {
+                    desiredVel = self.transform.forward * Mathf.Max(0.05f, boidCruiseSpeed);
+                }
+
+                desiredVel = ClampVerticalAngle(desiredVel, boidMaxPitchAngle);
+
+                float targetSpeed = Mathf.Clamp(desiredVel.magnitude, 0.05f, Mathf.Max(0.1f, boidCruiseSpeed * 1.4f));
+                self.boidVelocity = Vector3.Lerp(self.boidVelocity, desiredVel.normalized * targetSpeed, Mathf.Clamp01(dt * 5f));
+
+                Vector3 combinedVel = self.boidVelocity + self.pushVelocity;
+                float maxSpd = Mathf.Max(0.1f, boidMaxSpeed);
+                if (combinedVel.sqrMagnitude > maxSpd * maxSpd)
+                {
+                    combinedVel = combinedVel.normalized * maxSpd;
+                }
+
+                self.basePosition += combinedVel * dt;
+
+                if (combinedVel.sqrMagnitude > 0.0004f)
+                {
+                    Quaternion targetRot = Quaternion.LookRotation(combinedVel.normalized, Vector3.up);
+                    self.transform.rotation = Quaternion.RotateTowards(
+                        self.transform.rotation,
+                        targetRot,
+                        boidTurnSpeed * dt
+                    );
                 }
             }
         }
@@ -367,6 +518,50 @@ namespace QuestFloatingItems
             return Mathf.Clamp(proportionalSpeed, low, high);
         }
 
+        private Vector3 ClampVerticalAngle(Vector3 velocity, float maxPitchDegrees)
+{
+    float sqrMag = velocity.sqrMagnitude;
+    if (sqrMag < 0.000001f)
+    {
+        return velocity;
+    }
+
+    float maxAngleRad = Mathf.Clamp(maxPitchDegrees, 0f, 89f) * Mathf.Deg2Rad;
+    float maxYRatio = Mathf.Sin(maxAngleRad);
+
+    float mag = Mathf.Sqrt(sqrMag);
+    Vector3 dir = velocity / mag;
+
+    if (Mathf.Abs(dir.y) > maxYRatio)
+    {
+        float signY = Mathf.Sign(dir.y);
+        float horizontalLen = Mathf.Sqrt(Mathf.Max(0f, 1f - maxYRatio * maxYRatio));
+        Vector2 horiz = new Vector2(dir.x, dir.z);
+
+        if (horiz.sqrMagnitude < 0.000001f)
+        {
+            horiz = Vector2.right;
+        }
+        else
+        {
+            horiz.Normalize();
+        }
+
+        dir = new Vector3(
+            horiz.x * horizontalLen,
+            signY * maxYRatio,
+            horiz.y * horizontalLen
+        ).normalized;
+    }
+
+    return dir * mag;
+}
+
+
+
+
+
+
         private void Update()
         {
             float dt = Time.deltaTime;
@@ -437,13 +632,21 @@ namespace QuestFloatingItems
 
                 if (item.pushVelocity.sqrMagnitude > 0.000001f)
                 {
-                    item.basePosition += item.pushVelocity * dt;
+                    if (movementMode != MovementMode.BoidMovement)
+                    {
+                        item.basePosition += item.pushVelocity * dt;
+                    }
                     item.pushVelocity = Vector3.MoveTowards(item.pushVelocity, Vector3.zero, deceleration * dt);
 
                     if (item.pushVelocity.sqrMagnitude <= stopSpeedThreshold * stopSpeedThreshold)
                     {
                         item.pushVelocity = Vector3.zero;
                     }
+                }
+
+                if (movementMode != MovementMode.BoidMovement && item.transform.rotation != Quaternion.identity)
+                {
+                    item.transform.rotation = Quaternion.identity;
                 }
 
                 Vector3 moveOffset = ComputeMovementOffset(item, time);
@@ -477,6 +680,19 @@ namespace QuestFloatingItems
 
                 item.transform.position = currentPos;
                 ApplyFadeAlpha(item);
+            }
+
+            if (movementMode == MovementMode.BoidMovement)
+            {
+                StepBoids(dt);
+                for (int i = 0; i < _items.Count; i++)
+                {
+                    FloatingItemData item = _items[i];
+                    if (item.transform != null)
+                    {
+                        item.transform.position = item.basePosition;
+                    }
+                }
             }
         }
 
