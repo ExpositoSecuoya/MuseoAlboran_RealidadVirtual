@@ -20,7 +20,7 @@ Material:
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties: 
+  m_LockedProperties: _Head_Mask_Power
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -50,16 +50,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Add_Head_Mask: -0.27
-    - _Displacement: 5000
-    - _Displacement_Limit_Max: 1.83
-    - _Displacement_Limit_Min: 0.43
+    - _Add_Head_Mask: -0.91
+    - _Displacement: 3000.48
+    - _Displacement_Limit_Max: 0
+    - _Displacement_Limit_Min: 0
     - _Displacement_Limit_X: -0.48
     - _Displacement_Limit_Y: 1
     - _FadeAlpha: 1
-    - _Frequency: 7
+    - _Frequency: 8
     - _Head_Mask: 0
-    - _Head_Mask_Power: 2.98
+    - _Head_Mask_Power: 1.54
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Roughness: 0.2

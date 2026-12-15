@@ -50,16 +50,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Add_Head_Mask: 0.07
+    - _Add_Head_Mask: -1.39
     - _Displacement: 10000
     - _Displacement_Limit_Max: 1
     - _Displacement_Limit_Min: 0
     - _Displacement_Limit_X: 0
     - _Displacement_Limit_Y: 1
     - _FadeAlpha: 1
-    - _Frequency: 8
+    - _Frequency: 5
     - _Head_Mask: 0
-    - _Head_Mask_Power: 5.43
+    - _Head_Mask_Power: 2
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Roughness: 0.2

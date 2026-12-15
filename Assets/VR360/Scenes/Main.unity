@@ -2938,7 +2938,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aac05d309e13b034fbe847ba041bf205, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aac05d309e13b034fbe847ba041bf205, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3202,8 +3202,8 @@ MonoBehaviour:
   boidBoundsPullWeight: 2
   boidCruiseSpeed: 0.2
   boidMaxSpeed: 2
-  boidTurnSpeed: 90
-  boidMaxPitchAngle: 30
+  boidTurnSpeed: 45
+  boidMaxPitchAngle: 45
   xWave:
     amplitude: 0.18
     frequency: 1.2
@@ -4211,7 +4211,7 @@ Transform:
   m_GameObject: {fileID: 1850441860}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.161, y: -0.2958, z: 0}
+  m_LocalPosition: {x: -0.2286, y: -0.259, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
