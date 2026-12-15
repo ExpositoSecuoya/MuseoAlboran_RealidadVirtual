@@ -24,6 +24,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Normal_Map:
+        m_Texture: {fileID: 2800000, guid: dbbc4b019af6b7a4f8b4fd941d4901a6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_de959a0a51764fb3bd4134f4ee67bb43_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 4da8ecabe707fc841a9de4cccd609b16, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -46,17 +50,20 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Add_Head_Mask: -1.55
+    - _Add_Head_Mask: 0.07
     - _Displacement: 10000
     - _Displacement_Limit_Max: 1
     - _Displacement_Limit_Min: 0
     - _Displacement_Limit_X: 0
     - _Displacement_Limit_Y: 1
+    - _FadeAlpha: 1
     - _Frequency: 8
     - _Head_Mask: 0
     - _Head_Mask_Power: 5.43
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _Roughness: 0.2
+    - _Use_Normal_Map: 1
     - _XRMotionVectorsPass: 1
     m_Colors: []
   m_BuildTextureStacks: []
