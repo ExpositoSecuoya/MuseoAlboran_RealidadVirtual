@@ -509,13 +509,24 @@ namespace QuestFloatingItems
 
                 self.basePosition += combinedVel * dt;
 
-                if (combinedVel.sqrMagnitude > 0.0004f)
+                // Ease rotation start/stop with speed and angular distance so turning feels natural.
+                float combinedSpeedSq = combinedVel.sqrMagnitude;
+                const float minTurnSpeed = 0.04f;
+                const float fullTurnSpeed = 0.25f;
+
+                if (combinedSpeedSq > minTurnSpeed * minTurnSpeed)
                 {
-                    Quaternion targetRot = Quaternion.LookRotation(combinedVel.normalized, Vector3.up);
+                    float speed = Mathf.Sqrt(combinedSpeedSq);
+                    float speedFactor = Mathf.Clamp01((speed - minTurnSpeed) / Mathf.Max(0.01f, fullTurnSpeed - minTurnSpeed));
+                    Quaternion targetRot = Quaternion.LookRotation(combinedVel / speed, Vector3.up);
+                    float angleRemaining = Quaternion.Angle(self.transform.rotation, targetRot);
+                    float angleEase = Mathf.Clamp01(angleRemaining / 35f);
+                    float stepDeg = boidTurnSpeed * speedFactor * Mathf.Max(0.15f, angleEase) * dt;
+
                     self.transform.rotation = Quaternion.RotateTowards(
                         self.transform.rotation,
                         targetRot,
-                        boidTurnSpeed * dt
+                        stepDeg
                     );
                 }
             }
@@ -719,9 +730,13 @@ namespace QuestFloatingItems
                     }
                 }
 
-                if (movementMode != MovementMode.BoidMovement && item.transform.rotation != Quaternion.identity)
+                if (movementMode != MovementMode.BoidMovement)
                 {
-                    item.transform.rotation = Quaternion.identity;
+                    item.transform.rotation = Quaternion.Slerp(
+                        item.transform.rotation,
+                        Quaternion.identity,
+                        Mathf.Clamp01(dt * 8f)
+                    );
                 }
 
                 Vector3 moveOffset = ComputeMovementOffset(item, time);

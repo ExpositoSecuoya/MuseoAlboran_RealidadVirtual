@@ -56,6 +56,8 @@ Material:
     - _Displacement_Limit_Min: 0.43
     - _Displacement_Limit_X: -0.48
     - _Displacement_Limit_Y: 1
+    - _Distance_Fade_Offset: -0.5
+    - _Distance_Fade_Range: 5
     - _FadeAlpha: 1
     - _Frequency: 6
     - _Head_Mask: 0

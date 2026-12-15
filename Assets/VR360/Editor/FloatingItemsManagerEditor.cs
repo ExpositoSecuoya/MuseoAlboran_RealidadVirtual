@@ -113,13 +113,13 @@ namespace QuestFloatingItems
 
             if (_constantSpawn.boolValue)
             {
-                EditorGUILayout.PropertyField(_spawnCount);
-            }
-            else
-            {
                 EditorGUILayout.PropertyField(_spawnRate);
                 EditorGUILayout.PropertyField(_maxActiveItems);
                 EditorGUILayout.PropertyField(_lifetime);
+            }
+            else
+            {
+                EditorGUILayout.PropertyField(_spawnCount);
             }
 
             EditorGUILayout.PropertyField(_spawnOnAwake);
