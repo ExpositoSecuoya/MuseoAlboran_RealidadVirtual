@@ -16,8 +16,6 @@ namespace QuestFloatingItems
         private SerializedProperty _lifetime;
         private SerializedProperty _spawnOnAwake;
         private SerializedProperty _spawnBoundsExtents;
-        private SerializedProperty _colliderRadius;
-        private SerializedProperty _useTriggerCollider;
 
         private SerializedProperty _fadeInDuration;
         private SerializedProperty _fadeOutDuration;
@@ -65,8 +63,6 @@ namespace QuestFloatingItems
             _lifetime = serializedObject.FindProperty("lifetime");
             _spawnOnAwake = serializedObject.FindProperty("spawnOnAwake");
             _spawnBoundsExtents = serializedObject.FindProperty("spawnBoundsExtents");
-            _colliderRadius = serializedObject.FindProperty("colliderRadius");
-            _useTriggerCollider = serializedObject.FindProperty("useTriggerCollider");
 
             _fadeInDuration = serializedObject.FindProperty("fadeInDuration");
             _fadeOutDuration = serializedObject.FindProperty("fadeOutDuration");
@@ -128,8 +124,6 @@ namespace QuestFloatingItems
 
             EditorGUILayout.PropertyField(_spawnOnAwake);
             EditorGUILayout.PropertyField(_spawnBoundsExtents);
-            EditorGUILayout.PropertyField(_colliderRadius);
-            EditorGUILayout.PropertyField(_useTriggerCollider);
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Opacity / _FadeAlpha Fade", EditorStyles.boldLabel);

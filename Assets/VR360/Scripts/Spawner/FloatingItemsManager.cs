@@ -44,8 +44,6 @@ namespace QuestFloatingItems
         [SerializeField] private float lifetime = 6f;
         [SerializeField] private bool spawnOnAwake = true;
         [SerializeField] private Vector3 spawnBoundsExtents = new Vector3(1.5f, 0.8f, 1.5f);
-        [SerializeField] private float colliderRadius = 0.08f;
-        [SerializeField] private bool useTriggerCollider = true;
 
         [Tooltip("Seconds to fade _FadeAlpha from 0 to 1 on spawn.")]
         [SerializeField] private float fadeInDuration = 0.5f;
@@ -97,6 +95,7 @@ namespace QuestFloatingItems
         {
             public Transform transform;
             public Renderer[] renderers;
+            public Collider[] colliders;
             public Vector3 basePosition;
             public Vector3 pushVelocity;
             public Vector3 boidVelocity;
@@ -248,14 +247,8 @@ namespace QuestFloatingItems
             float uniformScale = Random.Range(minScale, maxScale);
             instance.transform.localScale = Vector3.one * uniformScale;
 
-            SphereCollider sphere = instance.GetComponent<SphereCollider>();
-            if (sphere == null)
-            {
-                sphere = instance.AddComponent<SphereCollider>();
-            }
-            //sphere.radius = colliderRadius / Mathf.Max(0.0001f, uniformScale);
-            sphere.radius = colliderRadius;
-            sphere.isTrigger = useTriggerCollider;
+            // Ensure physics transforms/colliders reflect the newly spawned position and scale immediately.
+            Physics.SyncTransforms();
 
             bool hasFadeIn = fadeInDuration > 0.0001f;
             float initialAlpha = hasFadeIn ? 0f : 1f;
@@ -270,6 +263,7 @@ namespace QuestFloatingItems
             {
                 transform = instance.transform,
                 renderers = instance.GetComponentsInChildren<Renderer>(includeInactive: true),
+                colliders = instance.GetComponentsInChildren<Collider>(includeInactive: false),
                 basePosition = spawnPos,
                 pushVelocity = Vector3.zero,
                 boidVelocity = initialDir * Mathf.Max(0.05f, boidCruiseSpeed),
@@ -292,6 +286,93 @@ namespace QuestFloatingItems
 
             ApplyFadeAlpha(data, force: true);
             _items.Add(data);
+        }
+
+        private static bool TryGetClosestPoint(Collider col, Vector3 point, out Vector3 closestPoint)
+        {
+            if (col == null || !col.enabled)
+            {
+                closestPoint = point;
+                return false;
+            }
+
+            // Collider.ClosestPoint supports Box, Sphere, Capsule, and convex MeshColliders.
+            if (col is MeshCollider meshCol && !meshCol.convex)
+            {
+                closestPoint = col.ClosestPointOnBounds(point);
+                return true;
+            }
+
+            closestPoint = col.ClosestPoint(point);
+            return true;
+        }
+
+        private bool TryCheckHandCollision(FloatingItemData item, Vector3 currentPos, Vector3 handPos, float radiusSq, out Vector3 awayDir)
+        {
+            if (item.colliders != null && item.colliders.Length > 0)
+            {
+                bool foundCloser = false;
+                float bestDistSq = float.MaxValue;
+                Vector3 bestClosestPt = currentPos;
+
+                for (int c = 0; c < item.colliders.Length; c++)
+                {
+                    if (!TryGetClosestPoint(item.colliders[c], handPos, out Vector3 closestPt))
+                    {
+                        continue;
+                    }
+
+                    float distSq = (closestPt - handPos).sqrMagnitude;
+                    if (distSq <= radiusSq && distSq < bestDistSq)
+                    {
+                        bestDistSq = distSq;
+                        bestClosestPt = closestPt;
+                        foundCloser = true;
+                    }
+                }
+
+                if (foundCloser)
+                {
+                    awayDir = bestClosestPt - handPos;
+                    if (awayDir.sqrMagnitude < 0.000001f)
+                    {
+                        awayDir = currentPos - handPos;
+                    }
+
+                    if (awayDir.sqrMagnitude < 0.000001f)
+                    {
+                        awayDir = Vector3.up;
+                    }
+                    else
+                    {
+                        awayDir.Normalize();
+                    }
+
+                    return true;
+                }
+
+                awayDir = Vector3.zero;
+                return false;
+            }
+
+            // Fallback if the prefab has no Collider component attached
+            awayDir = currentPos - handPos;
+            if (awayDir.sqrMagnitude <= radiusSq)
+            {
+                if (awayDir.sqrMagnitude < 0.000001f)
+                {
+                    awayDir = Vector3.up;
+                }
+                else
+                {
+                    awayDir.Normalize();
+                }
+
+                return true;
+            }
+
+            awayDir = Vector3.zero;
+            return false;
         }
 
         private Vector3 ComputeMovementOffset(FloatingItemData item, float time)
@@ -396,7 +477,6 @@ namespace QuestFloatingItems
                     steering += toCenterDir * boidCohesionWeight;
                 }
 
-                // Soft pull back inside spawnBoundsExtents
                 Vector3 boundsPull = Vector3.zero;
                 if (selfPos.x < boundsMin.x) boundsPull.x = boundsMin.x - selfPos.x;
                 else if (selfPos.x > boundsMax.x) boundsPull.x = boundsMax.x - selfPos.x;
@@ -519,48 +599,43 @@ namespace QuestFloatingItems
         }
 
         private Vector3 ClampVerticalAngle(Vector3 velocity, float maxPitchDegrees)
-{
-    float sqrMag = velocity.sqrMagnitude;
-    if (sqrMag < 0.000001f)
-    {
-        return velocity;
-    }
-
-    float maxAngleRad = Mathf.Clamp(maxPitchDegrees, 0f, 89f) * Mathf.Deg2Rad;
-    float maxYRatio = Mathf.Sin(maxAngleRad);
-
-    float mag = Mathf.Sqrt(sqrMag);
-    Vector3 dir = velocity / mag;
-
-    if (Mathf.Abs(dir.y) > maxYRatio)
-    {
-        float signY = Mathf.Sign(dir.y);
-        float horizontalLen = Mathf.Sqrt(Mathf.Max(0f, 1f - maxYRatio * maxYRatio));
-        Vector2 horiz = new Vector2(dir.x, dir.z);
-
-        if (horiz.sqrMagnitude < 0.000001f)
         {
-            horiz = Vector2.right;
+            float sqrMag = velocity.sqrMagnitude;
+            if (sqrMag < 0.000001f)
+            {
+                return velocity;
+            }
+
+            float maxAngleRad = Mathf.Clamp(maxPitchDegrees, 0f, 89f) * Mathf.Deg2Rad;
+            float maxYRatio = Mathf.Sin(maxAngleRad);
+
+            float mag = Mathf.Sqrt(sqrMag);
+            Vector3 dir = velocity / mag;
+
+            if (Mathf.Abs(dir.y) > maxYRatio)
+            {
+                float signY = Mathf.Sign(dir.y);
+                float horizontalLen = Mathf.Sqrt(Mathf.Max(0f, 1f - maxYRatio * maxYRatio));
+                Vector2 horiz = new Vector2(dir.x, dir.z);
+
+                if (horiz.sqrMagnitude < 0.000001f)
+                {
+                    horiz = Vector2.right;
+                }
+                else
+                {
+                    horiz.Normalize();
+                }
+
+                dir = new Vector3(
+                    horiz.x * horizontalLen,
+                    signY * maxYRatio,
+                    horiz.y * horizontalLen
+                ).normalized;
+            }
+
+            return dir * mag;
         }
-        else
-        {
-            horiz.Normalize();
-        }
-
-        dir = new Vector3(
-            horiz.x * horizontalLen,
-            signY * maxYRatio,
-            horiz.y * horizontalLen
-        ).normalized;
-    }
-
-    return dir * mag;
-}
-
-
-
-
-
 
         private void Update()
         {
@@ -651,6 +726,7 @@ namespace QuestFloatingItems
 
                 Vector3 moveOffset = ComputeMovementOffset(item, time);
                 Vector3 currentPos = item.basePosition + moveOffset;
+                item.transform.position = currentPos;
 
                 for (int h = 0; h < handCount; h++)
                 {
@@ -660,25 +736,14 @@ namespace QuestFloatingItems
                         continue;
                     }
 
-                    Vector3 awayDir = currentPos - hand.position;
-                    if (awayDir.sqrMagnitude <= radiusSq)
+                    if (TryCheckHandCollision(item, currentPos, hand.position, radiusSq, out Vector3 awayDir))
                     {
-                        if (awayDir.sqrMagnitude < 0.000001f)
-                        {
-                            awayDir = Vector3.up;
-                        }
-                        else
-                        {
-                            awayDir.Normalize();
-                        }
-
                         float scaledSpeed = ComputePushSpeed(_handSpeeds[h]);
                         item.pushVelocity = awayDir * scaledSpeed;
                         break;
                     }
                 }
 
-                item.transform.position = currentPos;
                 ApplyFadeAlpha(item);
             }
 

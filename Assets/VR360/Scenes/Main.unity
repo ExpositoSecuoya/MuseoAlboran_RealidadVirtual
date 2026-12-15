@@ -792,6 +792,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 194212228}
+  - component: {fileID: 194212229}
   m_Layer: 0
   m_Name: ColaAmarilla
   m_TagString: Untagged
@@ -815,6 +816,29 @@ Transform:
   - {fileID: 1153619214}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &194212229
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194212227}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.07
+  m_Height: 0.55
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: -0.18}
 --- !u!1001 &236188487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -825,15 +849,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3c85597c527b66a46820ed86aed0cf0b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.02176
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3c85597c527b66a46820ed86aed0cf0b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.009990007
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3c85597c527b66a46820ed86aed0cf0b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.03333
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3c85597c527b66a46820ed86aed0cf0b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1030,6 +1054,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 430191469}
+  - component: {fileID: 430191470}
   m_Layer: 0
   m_Name: Salema
   m_TagString: Untagged
@@ -1053,6 +1078,27 @@ Transform:
   - {fileID: 806923615}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &430191470
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430191468}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.05, y: 0.09, z: 0.18}
+  m_Center: {x: 0, y: 0, z: -0.03}
 --- !u!1 &466607455
 GameObject:
   m_ObjectHideFlags: 0
@@ -1444,6 +1490,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 677355455}
+  - component: {fileID: 677355456}
   m_Layer: 0
   m_Name: Sargo
   m_TagString: Untagged
@@ -1467,6 +1514,27 @@ Transform:
   - {fileID: 236188488}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &677355456
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677355454}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.03, y: 0.08, z: 0.18}
+  m_Center: {x: 0, y: 0, z: -0.04}
 --- !u!1001 &730756851
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3153,7 +3221,7 @@ Transform:
   m_GameObject: {fileID: 1359148509}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.73, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3184,9 +3252,7 @@ MonoBehaviour:
   maxActiveItems: 1000
   lifetime: 5
   spawnOnAwake: 1
-  spawnBoundsExtents: {x: 1, y: 0.27, z: 1}
-  colliderRadius: 0.05
-  useTriggerCollider: 1
+  spawnBoundsExtents: {x: 2, y: 0.5, z: 2}
   fadeInDuration: 1
   fadeOutDuration: 1
   forceFullAlpha: 0
@@ -3236,6 +3302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1360277380}
+  - component: {fileID: 1360277381}
   m_Layer: 0
   m_Name: Burbujita
   m_TagString: Untagged
@@ -3259,6 +3326,27 @@ Transform:
   - {fileID: 1297585365}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1360277381
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360277379}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1381505432
 GameObject:
   m_ObjectHideFlags: 0
@@ -4195,6 +4283,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1850441861}
+  - component: {fileID: 1850441862}
   m_Layer: 0
   m_Name: Caballa
   m_TagString: Untagged
@@ -4218,6 +4307,29 @@ Transform:
   - {fileID: 1302468268}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1850441862
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850441860}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.035
+  m_Height: 0.35
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: -0.09}
 --- !u!1001 &1878780116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5986,6 +6098,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2101485589}
+  - component: {fileID: 2101485590}
   m_Layer: 0
   m_Name: Torillo
   m_TagString: Untagged
@@ -6009,6 +6122,29 @@ Transform:
   - {fileID: 1242763421}
   m_Father: {fileID: 20852098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2101485590
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101485588}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.017
+  m_Height: 0.1
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: -0.025}
 --- !u!1001 &2102803961
 PrefabInstance:
   m_ObjectHideFlags: 0
