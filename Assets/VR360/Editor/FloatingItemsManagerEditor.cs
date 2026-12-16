@@ -51,6 +51,12 @@ namespace QuestFloatingItems
         private SerializedProperty _deceleration;
         private SerializedProperty _stopSpeedThreshold;
 
+        private SerializedProperty _repellers;
+        private SerializedProperty _repellerRadius;
+        private SerializedProperty _repellerExtent;
+        private SerializedProperty _repellerPushSpeed;
+
+
         private void OnEnable()
         {
             _info = serializedObject.FindProperty("info");
@@ -97,6 +103,11 @@ namespace QuestFloatingItems
             _maxPushSpeed = serializedObject.FindProperty("maxPushSpeed");
             _deceleration = serializedObject.FindProperty("deceleration");
             _stopSpeedThreshold = serializedObject.FindProperty("stopSpeedThreshold");
+
+            _repellers = serializedObject.FindProperty("repellers");
+            _repellerRadius = serializedObject.FindProperty("repellerRadius");
+            _repellerExtent = serializedObject.FindProperty("repellerExtent");
+            _repellerPushSpeed = serializedObject.FindProperty("repellerPushSpeed");
         }
 
         public override void OnInspectorGUI()
@@ -181,6 +192,13 @@ namespace QuestFloatingItems
             EditorGUILayout.PropertyField(_maxPushSpeed);
             EditorGUILayout.PropertyField(_deceleration);
             EditorGUILayout.PropertyField(_stopSpeedThreshold);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Repellers", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(_repellers);
+            EditorGUILayout.PropertyField(_repellerRadius);
+            EditorGUILayout.PropertyField(_repellerExtent);
+            EditorGUILayout.PropertyField(_repellerPushSpeed);
 
             serializedObject.ApplyModifiedProperties();
         }

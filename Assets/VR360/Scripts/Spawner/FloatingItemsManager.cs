@@ -67,6 +67,7 @@ namespace QuestFloatingItems
         [SerializeField] private float boidSeparationWeight = 1.8f;
         [SerializeField] private float boidAlignmentWeight = 1.0f;
         [SerializeField] private float boidCohesionWeight = 1.0f;
+        [Tooltip("Pull weight back inside spawnBoundsExtents.")]
         [SerializeField] private float boidBoundsPullWeight = 2.0f;
         [Tooltip("Base cruise speed (m/s) for boids.")]
         [SerializeField] private float boidCruiseSpeed = 0.7f;
@@ -90,6 +91,15 @@ namespace QuestFloatingItems
         [SerializeField] private float maxPushSpeed = 5.0f;
         [SerializeField] private float deceleration = 3.5f;
         [SerializeField] private float stopSpeedThreshold = 0.01f;
+
+        [Tooltip("Transforms acting as repeller points in world space.")]
+        [SerializeField] private List<Transform> repellers = new List<Transform>();
+        [Tooltip("Distance from a repeller where repulsion is strongest and items will not spawn.")]
+        [SerializeField] private float repellerRadius = 0.35f;
+        [Tooltip("Additional distance extending beyond Repulsion Radius over which repeller push gradually fades to zero.")]
+        [SerializeField] private float repellerExtent = 0.65f;
+        [Tooltip("Push speed (m/s) applied at full repeller strength.")]
+        [SerializeField] private float repellerPushSpeed = 2.0f;
 
         private sealed class FloatingItemData
         {
@@ -204,6 +214,107 @@ namespace QuestFloatingItems
             item.fadeTimer = 0f;
         }
 
+        private bool IsInsideAnyRepellerRadius(Vector3 worldPos)
+        {
+            if (repellers == null || repellers.Count == 0 || repellerRadius <= 0f)
+            {
+                return false;
+            }
+
+            float innerRadiusSq = repellerRadius * repellerRadius;
+            for (int r = 0; r < repellers.Count; r++)
+            {
+                Transform repeller = repellers[r];
+                if (repeller == null)
+                {
+                    continue;
+                }
+
+                if ((worldPos - repeller.position).sqrMagnitude < innerRadiusSq)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool TryFindValidSpawnPosition(out Vector3 spawnPos)
+        {
+            const int maxAttempts = 16;
+            for (int attempt = 0; attempt < maxAttempts; attempt++)
+            {
+                Vector3 offset = new Vector3(
+                    Random.Range(-spawnBoundsExtents.x, spawnBoundsExtents.x),
+                    Random.Range(-spawnBoundsExtents.y, spawnBoundsExtents.y),
+                    Random.Range(-spawnBoundsExtents.z, spawnBoundsExtents.z)
+                );
+
+                Vector3 candidate = transform.position + offset;
+                if (!IsInsideAnyRepellerRadius(candidate))
+                {
+                    spawnPos = candidate;
+                    return true;
+                }
+            }
+
+            spawnPos = transform.position;
+            return false;
+        }
+
+        private Vector3 ComputeRepellerPush(Vector3 itemPos)
+        {
+            if (repellers == null || repellers.Count == 0 || repellerPushSpeed <= 0f)
+            {
+                return Vector3.zero;
+            }
+
+            float innerRadius = Mathf.Max(0f, repellerRadius);
+            float extent = Mathf.Max(0f, repellerExtent);
+            float outerRadius = innerRadius + extent;
+            if (outerRadius <= 0.0001f)
+            {
+                return Vector3.zero;
+            }
+
+            float outerRadiusSq = outerRadius * outerRadius;
+            Vector3 totalPush = Vector3.zero;
+
+            for (int r = 0; r < repellers.Count; r++)
+            {
+                Transform repeller = repellers[r];
+                if (repeller == null)
+                {
+                    continue;
+                }
+
+                Vector3 away = itemPos - repeller.position;
+                float distSq = away.sqrMagnitude;
+                if (distSq > outerRadiusSq)
+                {
+                    continue;
+                }
+
+                float dist = Mathf.Sqrt(distSq);
+                Vector3 dir = dist > 0.0001f ? away / dist : Vector3.up;
+
+                float strength;
+                if (dist <= innerRadius || extent <= 0.0001f)
+                {
+                    strength = 1f;
+                }
+                else
+                {
+                    float normalizedIntoExtent = Mathf.Clamp01((dist - innerRadius) / extent);
+                    strength = 1f - normalizedIntoExtent;
+                }
+
+                totalPush += dir * (repellerPushSpeed * strength);
+            }
+
+            return totalPush;
+        }
+
         public void SpawnSingleItem()
         {
             if (sourceObjects == null || sourceObjects.Count == 0)
@@ -212,6 +323,11 @@ namespace QuestFloatingItems
             }
 
             if (constantSpawn && maxActiveItems > 0 && _items.Count >= maxActiveItems)
+            {
+                return;
+            }
+
+            if (!TryFindValidSpawnPosition(out Vector3 spawnPos))
             {
                 return;
             }
@@ -234,13 +350,6 @@ namespace QuestFloatingItems
                 return;
             }
 
-            Vector3 offset = new Vector3(
-                Random.Range(-spawnBoundsExtents.x, spawnBoundsExtents.x),
-                Random.Range(-spawnBoundsExtents.y, spawnBoundsExtents.y),
-                Random.Range(-spawnBoundsExtents.z, spawnBoundsExtents.z)
-            );
-
-            Vector3 spawnPos = transform.position + offset;
             GameObject instance = Instantiate(template, spawnPos, Quaternion.identity, transform);
             instance.name = $"{template.name}_Float_{_items.Count}";
 
@@ -743,6 +852,21 @@ namespace QuestFloatingItems
                 Vector3 currentPos = item.basePosition + moveOffset;
                 item.transform.position = currentPos;
 
+                Vector3 repellerPush = ComputeRepellerPush(currentPos);
+                if (repellerPush.sqrMagnitude > 0.000001f)
+                {
+                    if (movementMode == MovementMode.BoidMovement)
+                    {
+                        item.pushVelocity += repellerPush * dt;
+                    }
+                    else
+                    {
+                        item.basePosition += repellerPush * dt;
+                        currentPos = item.basePosition + moveOffset;
+                        item.transform.position = currentPos;
+                    }
+                }
+
                 for (int h = 0; h < handCount; h++)
                 {
                     Transform hand = trackedHands[h];
@@ -790,6 +914,26 @@ namespace QuestFloatingItems
                     {
                         Gizmos.DrawWireSphere(trackedHands[i].position, repulsionRadius);
                     }
+                }
+            }
+
+            if (repellers != null)
+            {
+                float innerRadius = Mathf.Max(0f, repellerRadius);
+                float outerRadius = innerRadius + Mathf.Max(0f, repellerExtent);
+
+                for (int i = 0; i < repellers.Count; i++)
+                {
+                    if (repellers[i] == null)
+                    {
+                        continue;
+                    }
+
+                    Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.55f);
+                    Gizmos.DrawWireSphere(repellers[i].position, innerRadius);
+
+                    Gizmos.color = new Color(1f, 0.8f, 0.2f, 0.3f);
+                    Gizmos.DrawWireSphere(repellers[i].position, outerRadius);
                 }
             }
         }
