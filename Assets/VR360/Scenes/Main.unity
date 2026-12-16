@@ -2213,10 +2213,6 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
-    - target: {fileID: 1621257940238611963, guid: 7c7d15469a8716d499a175833c61905c, type: 3}
-      propertyPath: m_SortingOrder
-      value: -17
-      objectReference: {fileID: 0}
     - target: {fileID: 4333401291611749739, guid: 7c7d15469a8716d499a175833c61905c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2329,6 +2325,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8436967369712205343, guid: 7c7d15469a8716d499a175833c61905c, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 12a0a3a7c1526b1419441e236e8386c8, type: 2}
     - target: {fileID: 9043394466792763075, guid: 7c7d15469a8716d499a175833c61905c, type: 3}
       propertyPath: m_Name
       value: SubtitleCanvas
@@ -3300,9 +3300,9 @@ MonoBehaviour:
   stopSpeedThreshold: 0.01
   repellers:
   - {fileID: 2073862059}
-  repellerRadius: 1
+  repellerRadius: 0.5
   repellerExtent: 0.5
-  repellerPushSpeed: 10
+  repellerPushSpeed: 5
 --- !u!1 &1360277379
 GameObject:
   m_ObjectHideFlags: 0

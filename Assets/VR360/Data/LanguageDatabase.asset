@@ -15,7 +15,7 @@ MonoBehaviour:
   origenVideo: 1
   videoClip: {fileID: 0}
   rutaVideo: videos/Animatica_Reemplazar_Renders_v03_Comp 1.mp4
-  fuenteBase: {fileID: 11400000, guid: a0e70d685c3b4ca4c88c0c624242d19c, type: 2}
+  fuenteBase: {fileID: 11400000, guid: 4f9aa69507601e64eb0e15191dd6e9b2, type: 2}
   entradas:
   - codigo: es
     nombreNativo: "Espa\xF1ol"
