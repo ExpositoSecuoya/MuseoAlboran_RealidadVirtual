@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace VR360
 {
-    /// <summary>Audio, subtítulos y tipografía de un idioma.</summary>
+    /// <summary>Subtítulos, bandera y tipografía de un idioma. Su voz está en la Timeline (grupo Locuciones).</summary>
     [Serializable]
     public class LanguageEntry
     {
@@ -13,9 +13,6 @@ namespace VR360
 
         [Tooltip("Nombre del idioma en su propia lengua, tal como aparece en el botón.")]
         public string nombreNativo;
-
-        [Tooltip("Pista de audio de este idioma. Debe durar exactamente lo mismo que el vídeo.")]
-        public AudioClip audio;
 
         [Tooltip("Fichero .srt con los subtítulos de este idioma.")]
         public TextAsset subtitulos;

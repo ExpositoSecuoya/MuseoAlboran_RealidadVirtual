@@ -31,36 +31,30 @@ namespace VR360
         public SubtitleStyle estiloSubtitulos;
 
         [Header("Idiomas")]
-        [Tooltip("Base de datos con el vídeo común y el audio y los subtítulos de cada idioma.")]
+        [Tooltip("Base de datos con el vídeo común y los subtítulos de cada idioma. Las voces están en la Timeline (grupo Locuciones).")]
         public LanguageDatabase idiomas;
 
         [Tooltip("Código del idioma preseleccionado al abrir el panel. Play funciona sin tocar ningún idioma.")]
         public string idiomaPorDefecto = "es";
 
         [Header("Vídeo")]
-        [Tooltip("Reproduce vídeo y audio en bucle.")]
-        public bool reproducirEnBucle = true;
+        [Tooltip("TimelineMaestra: el vídeo sigue a la Timeline de la experiencia. VideoMaestro: alternativa si el vídeo da saltos en el Quest; la Timeline (y la voz) se corrige al superar el umbral de desincronización.")]
+        public ModoSincronizacion modoSincronizacion = ModoSincronizacion.TimelineMaestra;
 
-        [Tooltip("Deja la imagen congelada detrás del panel mientras se elige idioma.")]
-        public bool pausarDuranteSeleccionIdioma = true;
-
-        [Tooltip("AudioMaestro: el vídeo sigue al audio. VideoMaestro: alternativa si el vídeo da saltos en el Quest; el audio se corrige al superar el umbral de desincronización.")]
-        public ModoSincronizacion modoSincronizacion = ModoSincronizacion.AudioMaestro;
-
-        [Tooltip("Diferencia máxima en segundos entre la duración del audio y la del vídeo antes de avisar en consola.")]
+        [Tooltip("Diferencia máxima en segundos entre la duración de la Timeline y la del vídeo antes de avisar en consola.")]
         [Min(0f)] public float toleranciaDuracionAudioVideo = 0.1f;
 
         [Tooltip("Duración en segundos del fundido desde negro al volver al panel de idioma.")]
         [Min(0f)] public float duracionFundidoEscena = 0.3f;
 
-        [Header("Audio")]
-        [Tooltip("El audio nunca suena con el panel de idioma visible. Solo influye si la imagen no se pausa durante la selección; en ese caso el audio sigue corriendo a volumen cero.")]
-        public bool silenciarAudioEnSeleccion = true;
+        [Tooltip("Duración en segundos del fundido a negro al terminar la experiencia, antes de volver al panel de idioma.")]
+        [Min(0f)] public float duracionFundidoFinal = 1.5f;
 
+        [Header("Audio")]
         [Tooltip("Duración en segundos del fundido de entrada y salida del audio al pulsar Play o pausar.")]
         [Min(0f)] public float duracionFundidoAudio = 0.2f;
 
-        [Tooltip("Diferencia máxima en segundos entre vídeo y audio antes de corregir.")]
+        [Tooltip("Diferencia máxima en segundos entre vídeo y Timeline antes de corregir.")]
         [Min(0f)] public float umbralDesincronizacion = 0.08f;
 
         [Tooltip("Desfase en segundos a partir del cual se fuerza un salto del vídeo al tiempo del audio, porque el reloj externo no recupera diferencias grandes.")]
@@ -112,6 +106,9 @@ namespace VR360
         [Tooltip("Controlador de vídeo y audio.")]
         public VideoController videoController;
 
+        [Tooltip("Timeline de la experiencia, el reloj maestro (objeto «Timeline VR360»).")]
+        public TimelineExperiencia timelineExperiencia;
+
         [Tooltip("Detector de gafas puestas y quitadas.")]
         public HeadsetPresenceMonitor monitorPresencia;
 
@@ -162,6 +159,7 @@ namespace VR360
         private bool _eleccionSubtitulos;
         private DateTime _momentoRetirada;
         private XRInputSubsystem _entradaXR;
+        private Coroutine _finEnCurso;
         private readonly List<XRInputSubsystem> _subsistemasEntrada = new();
 
         private bool DebeRecentrar => recentrarAlPonerGafas || modoKiosco;
@@ -205,9 +203,11 @@ namespace VR360
             monitorPresencia.OnGafasQuitadas += AlQuitarGafas;
             monitorPresencia.OnGafasPuestas += AlPonerGafas;
 
+            timelineExperiencia.Inicializar(this);
+            timelineExperiencia.OnFinAlcanzado += AlTerminarTimeline;
+
             videoController.Inicializar(this);
-            videoController.OnBucleCompletado += AlCompletarBucle;
-            videoController.Preparar(IdiomaActual);
+            videoController.Preparar();
 
             MenuActual.Inicializar(this);
 
@@ -306,7 +306,6 @@ namespace VR360
             }
 
             IdiomaActual = entrada;
-            videoController.CambiarAudio(entrada);
             OnIdiomaCambiado?.Invoke(entrada);
         }
 
@@ -338,18 +337,15 @@ namespace VR360
             MenuActual.Ocultar();
             if (transicionRealidad != null)
                 transicionRealidad.PasarAVirtual(origenTransicion - cabeza.position);
+            // Aplica las voces del idioma y reconstruye la Timeline durante la transición, que oculta el tirón.
             videoController.Reanudar();
             CambiarEstado(Estado.Reproduciendo);
         }
 
+        /// <summary>Muestra el menú con la Timeline parada (en el segundo 0 salvo pausa) y ya evaluada.</summary>
         private void EntrarEnSeleccion()
         {
-            if (pausarDuranteSeleccionIdioma)
-                videoController.Pausar();
-            else if (silenciarAudioEnSeleccion)
-                videoController.ReanudarSilenciado();
-            else
-                videoController.Reanudar();
+            videoController.Pausar();
 
             if (transicionRealidad != null)
             {
@@ -375,6 +371,7 @@ namespace VR360
             if (EstadoActual == Estado.Ausente)
                 return;
 
+            CancelarFin();
             ResetearExperiencia();
             _momentoRetirada = DateTime.UtcNow;
             CambiarEstado(Estado.Ausente);
@@ -396,10 +393,44 @@ namespace VR360
             EntrarEnSeleccion();
         }
 
-        private void AlCompletarBucle()
+        /// <summary>
+        /// La Timeline ha llegado al final: fundido a negro y vuelta al menú en el segundo 0, conservando el
+        /// idioma y los subtítulos elegidos. El reseteo completo solo se hace al quitarse las gafas.
+        /// </summary>
+        private void AlTerminarTimeline()
         {
-            if (controladorSubtitulos != null && subtitulosIncluidosEnBuild)
-                controladorSubtitulos.ReiniciarIndice();
+            if (EstadoActual != Estado.Reproduciendo || _finEnCurso != null)
+                return;
+
+            _finEnCurso = StartCoroutine(TerminarExperiencia());
+        }
+
+        private IEnumerator TerminarExperiencia()
+        {
+            videoController.Pausar();
+            if (fader != null)
+            {
+                fader.FundirANegro(duracionFundidoFinal);
+                while (!fader.EnNegro)
+                    yield return null;
+            }
+
+            _finEnCurso = null;
+            if (EstadoActual != Estado.Reproduciendo)
+                yield break;
+
+            videoController.ResetearAlInicio();
+            OnExperienciaReseteada?.Invoke();
+            EntrarEnSeleccion();
+        }
+
+        private void CancelarFin()
+        {
+            if (_finEnCurso == null)
+                return;
+
+            StopCoroutine(_finEnCurso);
+            _finEnCurso = null;
         }
 
         /// <summary>Vídeo a 0, subtítulos al índice 0, elección de subtítulos e idioma a sus valores por defecto.</summary>
@@ -407,7 +438,6 @@ namespace VR360
         {
             videoController.ResetearAlInicio();
             IdiomaActual = ResolverIdiomaPorDefecto();
-            videoController.CambiarAudio(IdiomaActual);
             OnIdiomaCambiado?.Invoke(IdiomaActual);
             RestablecerSubtitulos();
             OnExperienciaReseteada?.Invoke();
@@ -496,7 +526,7 @@ namespace VR360
 
         private bool ReferenciasCompletas()
         {
-            bool completas = cabeza != null && videoController != null && monitorPresencia != null && idiomas != null;
+            bool completas = cabeza != null && videoController != null && timelineExperiencia != null && monitorPresencia != null && idiomas != null;
             if (!completas)
                 Debug.LogError("[VR360] Faltan referencias en el SceneManager; la experiencia no arranca.", this);
 

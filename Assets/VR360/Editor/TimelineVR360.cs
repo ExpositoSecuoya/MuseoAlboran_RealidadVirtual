@@ -14,9 +14,11 @@ using Debug = UnityEngine.Debug;
 namespace VR360.EditorTools
 {
     /// <summary>
-    /// Timeline de la experiencia para trabajar sin darle a Play: al mover el cursor o reproducir la Timeline
-    /// se ve el 360 de ese segundo y las apariciones tal como estarán, y se oye la voz. La locución (clips) y
-    /// el recorrido (marcadores) se editan en la Timeline y se copian a la pompa, que es lo que usa el juego.
+    /// Timeline de la experiencia. En juego es el reloj maestro (<see cref="TimelineExperiencia"/>); en el Editor
+    /// sirve para trabajar sin darle a Play: al mover el cursor o reproducir la Timeline se ve el 360 de ese
+    /// segundo y las apariciones tal como estarán, y se oyen las voces de los idiomas no silenciados. Las
+    /// voces y la locución de la presentadora van por idioma, en un subgrupo con el código del idioma dentro
+    /// del grupo «Locuciones». La locución (clips) y el recorrido (marcadores) se copian a la pompa.
     /// El fotograma del 360 lo saca ffmpeg en segundo plano: tarda alrededor de un segundo, así que al
     /// reproducir el fondo se actualiza a saltos; la pompa y la voz van fluidas.
     /// </summary>
@@ -25,6 +27,8 @@ namespace VR360.EditorTools
     {
         private const string RutaTimeline = "Assets/VR360/Timeline/Experiencia.playable";
         private const string NombreObjeto = "Timeline VR360";
+        private const string GrupoLocuciones = TimelineExperiencia.NombreGrupoLocuciones;
+        private const string IdiomaPreviaPorDefecto = "es";
         private const double EsperaFotogramasPropios = 0.4d;
 
         private static DirectorApariciones s_director;
@@ -209,7 +213,10 @@ namespace VR360.EditorTools
             return false;
         }
 
-        /// <summary>Vuelve a crear los clips de locución a partir de los tramos de la pompa (tras recalcularlos).</summary>
+        /// <summary>
+        /// Vuelve a crear los clips de locución de todas las pistas de locución de la pompa (las de todos los
+        /// idiomas) a partir de sus tramos generales, tras recalcularlos con los subtítulos.
+        /// </summary>
         public static void ReconstruirLocucion(PompaPresentadora pompa)
         {
             PlayableDirector timeline = BuscarTimelineEnEscena();
@@ -273,17 +280,8 @@ namespace VR360.EditorTools
                 clip360.duration = duracion;
                 clip360.displayName = "Vídeo 360";
 
-                LanguageEntry idioma = sceneManager.idiomas.Buscar(sceneManager.idiomaPorDefecto);
-                if (idioma != null && idioma.audio != null)
-                {
-                    var voz = asset.CreateTrack<AudioTrack>(null, $"Voz ({idioma.codigo})");
-                    TimelineClip clipVoz = voz.CreateClip(idioma.audio);
-                    clipVoz.start = 0d;
-                }
-
                 if (pompa != null)
                 {
-                    CrearClipsLocucion(asset.CreateTrack<PistaLocucion>(null, "Locución de la presentadora"), pompa);
                     var recorrido = asset.CreateTrack<PistaRecorrido>(null, "Recorrido de la presentadora");
                     foreach (Aparicion.Posicion posicion in pompa.Recorrido)
                         recorrido.CreateMarker<MarcaPosicion>(posicion.segundo).CopiarDe(posicion);
@@ -293,24 +291,220 @@ namespace VR360.EditorTools
                 AssetDatabase.SaveAssets();
             }
 
-            var objeto = new GameObject(NombreObjeto) { tag = "EditorOnly" };
+            var objeto = new GameObject(NombreObjeto);
             Undo.RegisterCreatedObjectUndo(objeto, "Crear Timeline VR360");
             var timeline = objeto.AddComponent<PlayableDirector>();
             timeline.playableAsset = asset;
-            timeline.playOnAwake = false;
-            timeline.extrapolationMode = DirectorWrapMode.Hold;
+            ConfigurarObjeto(timeline, sceneManager);
             foreach (TrackAsset pista in asset.GetOutputTracks())
             {
                 if (pista is PistaVideo360)
                     timeline.SetGenericBinding(pista, director);
-                else if ((pista is PistaLocucion || pista is PistaRecorrido) && pompa != null)
+                else if (pista is PistaRecorrido && pista is not PistaAparicion && pompa != null)
                     timeline.SetGenericBinding(pista, pompa);
             }
 
+            // Grupo Locuciones con un subgrupo por idioma: voz (sin clip; arrastra el audio del idioma) y locución.
+            CrearLocucionesPorIdioma(timeline, sceneManager, pompa, null);
+
             EditorSceneManager.MarkSceneDirty(objeto.scene);
             EditorSceneManager.SaveScene(objeto.scene);
-            Debug.Log($"[VR360] Timeline creada en {RutaTimeline} y enlazada en el objeto '{NombreObjeto}' (solo existe en el Editor).", objeto);
+            Debug.Log($"[VR360] Timeline creada en {RutaTimeline} y enlazada en el objeto '{NombreObjeto}'. Arrastra el audio de cada idioma a su pista «Voz».", objeto);
             return timeline;
+        }
+
+        /// <summary>
+        /// Deja el objeto de la Timeline listo para reproducirse en juego: sin etiqueta EditorOnly, reloj DSP,
+        /// sin Play On Awake, con <see cref="TimelineExperiencia"/> y enlazado en el SceneManager.
+        /// </summary>
+        private static void ConfigurarObjeto(PlayableDirector timeline, SceneManager sceneManager)
+        {
+            GameObject objeto = timeline.gameObject;
+            Undo.RecordObject(objeto, "Configurar Timeline VR360");
+            objeto.name = NombreObjeto;
+            objeto.tag = "Untagged";
+
+            Undo.RecordObject(timeline, "Configurar Timeline VR360");
+            timeline.playOnAwake = false;
+            timeline.timeUpdateMode = DirectorUpdateMode.DSPClock;
+            timeline.extrapolationMode = DirectorWrapMode.Hold;
+
+            TimelineExperiencia experiencia = objeto.GetComponent<TimelineExperiencia>();
+            if (experiencia == null)
+                experiencia = Undo.AddComponent<TimelineExperiencia>(objeto);
+
+            if (sceneManager != null && sceneManager.timelineExperiencia != experiencia)
+            {
+                Undo.RecordObject(sceneManager, "Enlazar Timeline VR360");
+                sceneManager.timelineExperiencia = experiencia;
+                EditorUtility.SetDirty(sceneManager);
+            }
+        }
+
+        /// <summary>
+        /// Crea el grupo «Locuciones» y, para cada idioma de la base de datos que aún no lo tenga, su subgrupo
+        /// con la pista de voz (con el audio que dé <paramref name="audioDe"/>, si lo hay) y la de locución de
+        /// la presentadora (copia de <paramref name="modelo"/> o, sin modelo, de los tramos de la pompa).
+        /// Devuelve cuántos subgrupos ha creado.
+        /// </summary>
+        private static int CrearLocucionesPorIdioma(PlayableDirector timeline, SceneManager sceneManager, PompaPresentadora pompa,
+            PistaLocucion modelo, Func<string, AudioClip> audioDe = null)
+        {
+            var asset = (TimelineAsset)timeline.playableAsset;
+            AudioSource fuenteVoz = FuenteVoz(sceneManager);
+
+            GroupTrack locuciones = BuscarGrupoLocuciones(asset);
+            if (locuciones == null)
+                locuciones = asset.CreateTrack<GroupTrack>(null, GrupoLocuciones);
+
+            var existentes = new HashSet<string>();
+            foreach (TrackAsset hijo in locuciones.GetChildTracks())
+                if (hijo is GroupTrack)
+                    existentes.Add(hijo.name);
+
+            int creados = 0;
+            foreach (LanguageEntry idioma in sceneManager.idiomas.entradas)
+            {
+                if (string.IsNullOrEmpty(idioma.codigo) || existentes.Contains(idioma.codigo))
+                    continue;
+
+                var grupo = asset.CreateTrack<GroupTrack>(locuciones, idioma.codigo);
+
+                var voz = asset.CreateTrack<AudioTrack>(grupo, $"Voz ({idioma.codigo})");
+                AudioClip audio = audioDe?.Invoke(idioma.codigo);
+                if (audio != null)
+                {
+                    TimelineClip clipVoz = voz.CreateClip(audio);
+                    clipVoz.start = 0d;
+                    clipVoz.displayName = audio.name;
+                }
+                else
+                {
+                    Debug.LogWarning($"[VR360] La pista «Voz ({idioma.codigo})» se ha creado sin audio: arrastra el audio de ese idioma a la pista, empezando en el segundo 0.");
+                }
+                if (fuenteVoz != null)
+                    timeline.SetGenericBinding(voz, fuenteVoz);
+
+                var locucion = asset.CreateTrack<PistaLocucion>(grupo, $"Locución ({idioma.codigo})");
+                if (modelo != null)
+                    CopiarClipsLocucion(modelo, locucion);
+                else if (pompa != null)
+                    CrearClipsLocucion(locucion, pompa);
+                if (pompa != null)
+                    timeline.SetGenericBinding(locucion, pompa);
+
+                creados++;
+            }
+
+            EditorUtility.SetDirty(asset);
+            return creados;
+        }
+
+        private static void CopiarClipsLocucion(PistaLocucion origen, PistaLocucion destino)
+        {
+            foreach (TimelineClip clip in origen.GetClips())
+            {
+                TimelineClip copia = destino.CreateClip<ClipTramo>();
+                copia.start = clip.start;
+                copia.duration = clip.duration;
+                copia.displayName = clip.displayName;
+                if (clip.asset is ClipTramo datos)
+                    EditorUtility.CopySerialized(datos, copia.asset);
+            }
+        }
+
+        /// <summary>Fuente 2D del VideoController a la que se enlazan las voces (así siguen funcionando sus fundidos).</summary>
+        private static AudioSource FuenteVoz(SceneManager sceneManager)
+        {
+            if (sceneManager == null || sceneManager.videoController == null)
+                return null;
+            return new SerializedObject(sceneManager.videoController).FindProperty("audioSource")?.objectReferenceValue as AudioSource;
+        }
+
+        private static GroupTrack BuscarGrupoLocuciones(TimelineAsset asset)
+        {
+            foreach (TrackAsset raiz in asset.GetRootTracks())
+                if (raiz is GroupTrack grupo && grupo.name == GrupoLocuciones)
+                    return grupo;
+            return null;
+        }
+
+        // ---------- Migración ----------
+
+        /// <summary>
+        /// Pasa la Timeline a voces y locuciones por idioma: crea «Locuciones» con un subgrupo por idioma (voz con
+        /// el audio actual del idioma y copia de la locución de la presentadora), borra la voz y la locución
+        /// sueltas de la raíz y deja el objeto listo para reproducirse en juego. Se puede repetir sin efecto.
+        /// </summary>
+        [MenuItem("VR360/Timeline/Migrar a locuciones por idioma")]
+        public static void MigrarALocucionesPorIdioma()
+        {
+            PlayableDirector timeline = BuscarTimelineEnEscena();
+            SceneManager sceneManager = UnityEngine.Object.FindFirstObjectByType<SceneManager>();
+            if (timeline == null || sceneManager == null || sceneManager.idiomas == null)
+            {
+                EditorUtility.DisplayDialog("Timeline VR360", "Abre la escena Main: hace falta la Timeline de la experiencia y el SceneManager con su base de datos de idiomas.", "Vale");
+                return;
+            }
+
+            var asset = (TimelineAsset)timeline.playableAsset;
+            PompaPresentadora pompa = UnityEngine.Object.FindFirstObjectByType<PompaPresentadora>();
+            Undo.RegisterCompleteObjectUndo(asset, "Migrar a locuciones por idioma");
+            Undo.RecordObject(timeline, "Migrar a locuciones por idioma");
+
+            // Voz y locución sueltas en la raíz, de antes de los idiomas.
+            PistaLocucion locucionSuelta = null;
+            var vocesSueltas = new List<AudioTrack>();
+            foreach (TrackAsset raiz in asset.GetRootTracks())
+            {
+                if (raiz is PistaLocucion locucion && locucionSuelta == null)
+                    locucionSuelta = locucion;
+                else if (raiz is AudioTrack voz && raiz.name.StartsWith("Voz"))
+                    vocesSueltas.Add(voz);
+            }
+
+            int creados = CrearLocucionesPorIdioma(timeline, sceneManager, pompa, locucionSuelta, AudioDeIdioma);
+
+            int borradas = 0;
+            foreach (AudioTrack voz in vocesSueltas)
+            {
+                timeline.ClearGenericBinding(voz);
+                asset.DeleteTrack(voz);
+                borradas++;
+            }
+            if (locucionSuelta != null)
+            {
+                timeline.ClearGenericBinding(locucionSuelta);
+                asset.DeleteTrack(locucionSuelta);
+                borradas++;
+            }
+
+            ConfigurarObjeto(timeline, sceneManager);
+
+            EditorUtility.SetDirty(asset);
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(timeline.gameObject.scene);
+            EditorSceneManager.SaveScene(timeline.gameObject.scene);
+            s_avisosLocuciones.Clear();
+            Refrescar(timeline);
+            Debug.Log($"[VR360] Migración a locuciones por idioma: {creados} subgrupos creados, {borradas} pistas sueltas borradas.", timeline);
+        }
+
+        /// <summary>
+        /// Audio de un idioma para la migración: el de su pista de voz suelta en la raíz, si la hay. (El audio ya
+        /// no está en la base de datos de idiomas: cada voz vive solo en su pista de la Timeline.)
+        /// </summary>
+        private static AudioClip AudioDeIdioma(string codigo)
+        {
+            PlayableDirector timeline = BuscarTimelineEnEscena();
+            if (timeline == null)
+                return null;
+            foreach (TrackAsset raiz in ((TimelineAsset)timeline.playableAsset).GetRootTracks())
+                if (raiz is AudioTrack voz && raiz.name == $"Voz ({codigo})")
+                    foreach (TimelineClip clip in voz.GetClips())
+                        if (clip.asset is AudioPlayableAsset audio && audio.clip != null)
+                            return audio.clip;
+            return null;
         }
 
         private static void CrearClipsLocucion(PistaLocucion pista, PompaPresentadora pompa)
@@ -376,19 +570,11 @@ namespace VR360.EditorTools
             if (timeline.playableAsset is not TimelineAsset asset)
                 return;
 
+            SincronizarLocuciones(timeline, asset);
+
             foreach (TrackAsset pista in asset.GetOutputTracks())
             {
-                if (pista is PistaLocucion locucion && timeline.GetGenericBinding(locucion) is PompaPresentadora pompa)
-                {
-                    var tramos = new List<PompaPresentadora.Tramo>();
-                    foreach (TimelineClip clip in locucion.GetClips())
-                        if (clip.asset is ClipTramo datos)
-                            tramos.Add(datos.ATramo(clip.displayName, (float)clip.start, (float)clip.end));
-                    tramos.Sort((a, b) => a.inicioVoz.CompareTo(b.inicioVoz));
-                    if (pompa.EstablecerTramos(tramos))
-                        EditorUtility.SetDirty(pompa);
-                }
-                else if (pista is PistaRecorrido recorrido && timeline.GetGenericBinding(recorrido) is Aparicion aparicion)
+                if (pista is PistaRecorrido recorrido && timeline.GetGenericBinding(recorrido) is Aparicion aparicion)
                 {
                     // Pista de infografía: su clip marca cuándo se ve. Si hay varios, manda el primero.
                     if (recorrido is PistaAparicion)
@@ -415,6 +601,120 @@ namespace VR360.EditorTools
                         EditorUtility.SetDirty(aparicion);
                 }
             }
+        }
+
+        /// <summary>
+        /// Copia a la pompa los tramos de la pista de locución de cada subgrupo de idioma, silenciado o no. Para
+        /// la vista previa la pompa usa los del primer subgrupo no silenciado (en el orden de «Locuciones») o,
+        /// si están todos silenciados, los de «es». Sin grupo «Locuciones», manda la primera pista de locución.
+        /// </summary>
+        private static void SincronizarLocuciones(PlayableDirector timeline, TimelineAsset asset)
+        {
+            GroupTrack locuciones = BuscarGrupoLocuciones(asset);
+            if (locuciones == null)
+            {
+                foreach (TrackAsset pista in asset.GetOutputTracks())
+                {
+                    if (pista is PistaLocucion suelta && timeline.GetGenericBinding(suelta) is PompaPresentadora pompaSuelta)
+                    {
+                        if (pompaSuelta.EstablecerTramos(LeerTramos(suelta)))
+                            EditorUtility.SetDirty(pompaSuelta);
+                        return;
+                    }
+                }
+                return;
+            }
+
+            SceneManager sceneManager = s_sceneManager != null ? s_sceneManager : s_sceneManager = UnityEngine.Object.FindFirstObjectByType<SceneManager>();
+            var avisos = new List<string>();
+            var vistos = new HashSet<string>();
+            var porPompa = new Dictionary<PompaPresentadora, List<PompaPresentadora.Tramo>>();
+            var previaEs = new Dictionary<PompaPresentadora, List<PompaPresentadora.Tramo>>();
+
+            foreach (TrackAsset hijo in locuciones.GetChildTracks())
+            {
+                if (hijo is not GroupTrack grupo)
+                    continue;
+
+                string codigo = grupo.name;
+                if (sceneManager != null && sceneManager.idiomas != null && sceneManager.idiomas.Buscar(codigo) == null)
+                    avisos.Add($"El subgrupo «{codigo}» de «{GrupoLocuciones}» no corresponde a ningún idioma de la base de datos: no se usará en juego.");
+                if (!vistos.Add(codigo))
+                {
+                    avisos.Add($"Hay dos subgrupos «{codigo}» en «{GrupoLocuciones}»: en juego solo cuenta el primero.");
+                    continue;
+                }
+
+                bool tieneVoz = false;
+                PistaLocucion locucion = null;
+                foreach (TrackAsset pista in grupo.GetChildTracks())
+                {
+                    tieneVoz |= pista is AudioTrack;
+                    if (pista is PistaLocucion candidata && locucion == null)
+                        locucion = candidata;
+                }
+                if (!tieneVoz)
+                    avisos.Add($"El subgrupo «{codigo}» no tiene pista de voz (Audio Track): en ese idioma no sonará la locución.");
+                if (locucion == null)
+                {
+                    avisos.Add($"El subgrupo «{codigo}» no tiene pista de locución de la presentadora: en ese idioma usará los tramos de «{IdiomaPreviaPorDefecto}».");
+                    continue;
+                }
+                if (timeline.GetGenericBinding(locucion) is not PompaPresentadora pompa)
+                    continue;
+
+                List<PompaPresentadora.Tramo> tramos = LeerTramos(locucion);
+                if (pompa.EstablecerTramos(codigo, tramos))
+                    EditorUtility.SetDirty(pompa);
+
+                if (!grupo.mutedInHierarchy && !porPompa.ContainsKey(pompa))
+                    porPompa[pompa] = tramos;
+                if (codigo == IdiomaPreviaPorDefecto)
+                    previaEs[pompa] = tramos;
+            }
+
+            if (sceneManager != null && sceneManager.idiomas != null)
+            {
+                foreach (LanguageEntry idioma in sceneManager.idiomas.entradas)
+                    if (!vistos.Contains(idioma.codigo))
+                        avisos.Add($"Falta el subgrupo «{idioma.codigo}» en «{GrupoLocuciones}»: en ese idioma no sonará ninguna voz. Usa VR360 > Timeline > Migrar a locuciones por idioma para crearlo.");
+
+                foreach (PompaPresentadora pompa in previaEs.Keys)
+                    if (pompa.QuitarIdiomasSalvo(vistos))
+                        EditorUtility.SetDirty(pompa);
+            }
+
+            foreach (KeyValuePair<PompaPresentadora, List<PompaPresentadora.Tramo>> par in previaEs)
+                if (!porPompa.ContainsKey(par.Key))
+                    porPompa[par.Key] = par.Value;
+            foreach (KeyValuePair<PompaPresentadora, List<PompaPresentadora.Tramo>> par in porPompa)
+                if (par.Key.EstablecerTramos(par.Value))
+                    EditorUtility.SetDirty(par.Key);
+
+            AvisarLocuciones(avisos);
+        }
+
+        private static List<PompaPresentadora.Tramo> LeerTramos(PistaLocucion locucion)
+        {
+            var tramos = new List<PompaPresentadora.Tramo>();
+            foreach (TimelineClip clip in locucion.GetClips())
+                if (clip.asset is ClipTramo datos)
+                    tramos.Add(datos.ATramo(clip.displayName, (float)clip.start, (float)clip.end));
+            tramos.Sort((a, b) => a.inicioVoz.CompareTo(b.inicioVoz));
+            return tramos;
+        }
+
+        private static SceneManager s_sceneManager;
+
+        // Avisos de locuciones ya dados, para no repetirlos en cada evaluación; se vuelven a dar si se arreglan y reaparecen.
+        private static readonly HashSet<string> s_avisosLocuciones = new();
+
+        private static void AvisarLocuciones(List<string> avisos)
+        {
+            s_avisosLocuciones.RemoveWhere(aviso => !avisos.Contains(aviso));
+            foreach (string aviso in avisos)
+                if (s_avisosLocuciones.Add(aviso))
+                    Debug.LogWarning("[VR360] " + aviso);
         }
 
         // Último aviso dado por cada pista de aparición, para no repetirlo en cada evaluación.

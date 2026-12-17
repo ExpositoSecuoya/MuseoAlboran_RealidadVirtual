@@ -8,13 +8,13 @@ namespace VR360
         Ausente
     }
 
-    /// <summary>Reloj que manda en la sincronización de vídeo y audio.</summary>
+    /// <summary>Reloj que manda en la sincronización del vídeo con la Timeline (y sus voces).</summary>
     public enum ModoSincronizacion
     {
-        /// <summary>El audio es el reloj maestro y el vídeo se ajusta a él (ExternalTime).</summary>
-        AudioMaestro,
+        /// <summary>La Timeline es el reloj maestro y el vídeo se ajusta a ella (ExternalTime).</summary>
+        TimelineMaestra,
 
-        /// <summary>El vídeo es el reloj maestro (InternalTime) y se corrige el audio al superar el umbral.</summary>
+        /// <summary>El vídeo es el reloj maestro (InternalTime) y se corrige la Timeline al superar el umbral.</summary>
         VideoMaestro
     }
 }

@@ -140,7 +140,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &20852098
 Transform:
   m_ObjectHideFlags: 0
@@ -829,15 +829,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8597566590792166236, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8808799018089545666, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8901822485096723629, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8912699116083320583, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -905,7 +905,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &263044779
 Transform:
   m_ObjectHideFlags: 0
@@ -1862,9 +1862,10 @@ GameObject:
   m_Component:
   - component: {fileID: 970181237}
   - component: {fileID: 970181236}
+  - component: {fileID: 970181238}
   m_Layer: 0
-  m_Name: Timeline VR360ggg
-  m_TagString: EditorOnly
+  m_Name: Timeline VR360
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1881,13 +1882,11 @@ PlayableDirector:
   m_PlayableAsset: {fileID: 11400000, guid: f590888e215d54f459215a366538dd72, type: 2}
   m_InitialState: 0
   m_WrapMode: 0
-  m_DirectorUpdateMode: 1
+  m_DirectorUpdateMode: 0
   m_InitialTime: 0
   m_SceneBindings:
   - key: {fileID: 7457045503423060818, guid: f590888e215d54f459215a366538dd72, type: 2}
     value: {fileID: 573261950}
-  - key: {fileID: -3114677292151741467, guid: f590888e215d54f459215a366538dd72, type: 2}
-    value: {fileID: 2073862061}
   - key: {fileID: -1089191704920470662, guid: f590888e215d54f459215a366538dd72, type: 2}
     value: {fileID: 2073862061}
   - key: {fileID: -677134221413041164, guid: f590888e215d54f459215a366538dd72, type: 2}
@@ -1900,8 +1899,6 @@ PlayableDirector:
     value: {fileID: 1602563084}
   - key: {fileID: 1784202024293019996, guid: f590888e215d54f459215a366538dd72, type: 2}
     value: {fileID: 1325940733}
-  - key: {fileID: -3546775157305403935, guid: f590888e215d54f459215a366538dd72, type: 2}
-    value: {fileID: 0}
   - key: {fileID: -7390522317653341577, guid: f590888e215d54f459215a366538dd72, type: 2}
     value: {fileID: 1914564678}
   - key: {fileID: 6017202002896657694, guid: f590888e215d54f459215a366538dd72, type: 2}
@@ -1920,6 +1917,38 @@ PlayableDirector:
     value: {fileID: 20852099}
   - key: {fileID: 3428789305847421170, guid: f590888e215d54f459215a366538dd72, type: 2}
     value: {fileID: 1914564677}
+  - key: {fileID: -5452020869269220093, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: 277599640744727947, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: -8014504020665998534, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: -3668751674582204902, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: -6676845337017884946, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: 8203417492528205792, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: -8240733773191754442, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: 964767599951234174, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: 3060478084339795309, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: -1961958912986983757, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: 7463599833076972286, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: 4293547537943331372, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: 5742528726090922344, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: -8407450585224792909, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
+  - key: {fileID: -7874592153033390823, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862062}
+  - key: {fileID: 3952574222351602491, guid: f590888e215d54f459215a366538dd72, type: 2}
+    value: {fileID: 2073862061}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &970181237
@@ -1937,6 +1966,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &970181238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970181235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb81a08cd56d0245ab2c435084ba6ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR360.TimelineExperiencia
+  director: {fileID: 0}
 --- !u!1001 &1020047645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1998,118 +2040,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c85597c527b66a46820ed86aed0cf0b, type: 3}
---- !u!1 &1027958453
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1027958457}
-  - component: {fileID: 1027958456}
-  - component: {fileID: 1027958455}
-  - component: {fileID: 1027958454}
-  m_Layer: 0
-  m_Name: Esfera_Test_MCP
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!23 &1027958454
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027958453}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &1027958455
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027958453}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!33 &1027958456
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027958453}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1027958457
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027958453}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1037966038
 GameObject:
   m_ObjectHideFlags: 0
@@ -3339,7 +3269,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1786959947940484989, guid: 09cfe0b55e1942242bf46104b5c1fce8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4744768292068734862, guid: 09cfe0b55e1942242bf46104b5c1fce8, type: 3}
       propertyPath: m_Name
@@ -3812,7 +3742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1558520610
 Transform:
   m_ObjectHideFlags: 0
@@ -3924,12 +3854,10 @@ MonoBehaviour:
   estiloSubtitulos: {fileID: 11400000, guid: 37bfc805db3cd4a448b4d8afa465d7be, type: 2}
   idiomas: {fileID: 11400000, guid: e076beb92737ea3498d921c6cc99f928, type: 2}
   idiomaPorDefecto: es
-  reproducirEnBucle: 1
-  pausarDuranteSeleccionIdioma: 1
   modoSincronizacion: 0
   toleranciaDuracionAudioVideo: 0.1
   duracionFundidoEscena: 0.3
-  silenciarAudioEnSeleccion: 1
+  duracionFundidoFinal: 1.5
   duracionFundidoAudio: 0.2
   umbralDesincronizacion: 0.08
   umbralResincronizarVideo: 0.5
@@ -3945,6 +3873,7 @@ MonoBehaviour:
   cabeza: {fileID: 2053881634}
   xrOrigin: {fileID: 2053881636}
   videoController: {fileID: 471019223}
+  timelineExperiencia: {fileID: 970181238}
   monitorPresencia: {fileID: 1579913719}
   controladorSubtitulos: {fileID: 1107321760}
   transicionRealidad: {fileID: 1673125863}
@@ -4087,15 +4016,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8597566590792166236, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8808799018089545666, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8901822485096723629, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8912699116083320583, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4573,7 +4502,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1786959947940484989, guid: 09cfe0b55e1942242bf46104b5c1fce8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4744768292068734862, guid: 09cfe0b55e1942242bf46104b5c1fce8, type: 3}
       propertyPath: m_Name
@@ -4900,15 +4829,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8597566590792166236, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8808799018089545666, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8901822485096723629, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8912699116083320583, guid: 3b91f34dd583d0d4a933d6ff8dac30f8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5912,6 +5841,10 @@ PrefabInstance:
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: tramos.Array.data[0].finVoz
       value: 71.293
       objectReference: {fileID: 0}
@@ -6606,6 +6539,2846 @@ PrefabInstance:
       propertyPath: tramos.Array.data[8].duracionEntrada
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].codigo
+      value: es
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].codigo
+      value: en
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].codigo
+      value: fr
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].codigo
+      value: ru
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].codigo
+      value: zh
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].codigo
+      value: ja
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].codigo
+      value: ko
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].codigo
+      value: ar
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].finVoz
+      value: 71.293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].nombre
+      value: "1 \xB7 Bienvenida en la Sala RV (entra por la puerta; se va hacia la
+        puerta)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].finVoz
+      value: 271.43332
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].nombre
+      value: "3 \xB7 Ecosistemas y sostenibilidad, en el cielo (se va tras la gaviota)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].finVoz
+      value: 339.668
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].nombre
+      value: "9 y 11 \xB7 Mar de Albor\xE1n, plancton y micropl\xE1sticos (corre
+        por el agua hacia la playa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].finVoz
+      value: 404.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].nombre
+      value: "13 \xB7 Contaminaci\xF3n de las playas (vuela hacia la ciudad, m\xE1s
+        alto)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].finVoz
+      value: 469.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].nombre
+      value: "15 \xB7 Islas de calor urbanas, sobre la ciudad (sigue la costa)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].finVoz
+      value: 509.561
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].nombre
+      value: "17 \xB7 Flora del Guadalhorce (vuelve al Museo a toda velocidad)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].finVoz
+      value: 541.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].nombre
+      value: "19 \xB7 Cierre en la Sala RV (entra por la puerta y sale por ella)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].salida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].desde.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].hacia.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].hacia.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].desde.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].desde.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].hacia.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].desde.y
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].desde.z
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].hacia.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].desde.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].hacia.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].hacia.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].desde.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].desde.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].hacia.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].hacia.z
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].desde.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].desde.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].entrada
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].hacia.x
+      value: -4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].hacia.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].inicioVoz
+      value: 10.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].inicioVoz
+      value: 86.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].inicioVoz
+      value: 274.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].inicioVoz
+      value: 348.852
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].inicioVoz
+      value: 407.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].inicioVoz
+      value: 472.722
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].inicioVoz
+      value: 527.052
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].duracionSalida
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].duracionSalida
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].duracionSalida
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].duracionSalida
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].inicioVideoVoz
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[0].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[1].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[2].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[3].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[4].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[5].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[6].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[0].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[1].duracionEntrada
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[2].duracionEntrada
+      value: 0.70999455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[3].duracionEntrada
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[4].duracionEntrada
+      value: 0.93500066
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[5].duracionEntrada
+      value: 1.1259949
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207345946151037398, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
+      propertyPath: tramosPorIdioma.Array.data[7].tramos.Array.data[6].duracionEntrada
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3152262256173058652, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_Volume
       value: 0.2
@@ -6616,31 +9389,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.618
+      value: 0.0012623554
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.024000049
+      value: 0.050666664
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.841
+      value: 1.964966
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.98689854
+      value: 0.9999169
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.006098149
+      value: -0.012889296
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.16122389
+      value: 0.00032118885
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000996219
+      value: 0.0000041402423
       objectReference: {fileID: 0}
     - target: {fileID: 4985729864657550820, guid: 4ca85da1fbb045e4ba9615a0986e4dca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -7003,4 +9776,3 @@ SceneRoots:
   - {fileID: 20852098}
   - {fileID: 263044779}
   - {fileID: 1558520610}
-  - {fileID: 1027958457}

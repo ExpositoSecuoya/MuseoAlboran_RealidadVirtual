@@ -14,6 +14,11 @@ namespace VR360
         private SceneManager _sm;
         private Material _material;
         private float _opacidad;
+        private float _objetivo;
+        private float _duracionANegro;
+
+        /// <summary>True cuando la vista está completamente en negro.</summary>
+        public bool EnNegro => _opacidad >= 1f;
 
         public void Inicializar(SceneManager sceneManager)
         {
@@ -25,7 +30,17 @@ namespace VR360
         /// <summary>Pone la vista en negro y la va descubriendo.</summary>
         public void FundirDesdeNegro()
         {
+            _objetivo = 0f;
             AplicarOpacidad(1f);
+        }
+
+        /// <summary>Va cubriendo la vista hasta dejarla en negro en <paramref name="duracion"/> segundos.</summary>
+        public void FundirANegro(float duracion)
+        {
+            _objetivo = 1f;
+            _duracionANegro = duracion;
+            if (duracion <= 0f)
+                AplicarOpacidad(1f);
         }
 
         private void OnDestroy()
@@ -36,14 +51,17 @@ namespace VR360
 
         private void LateUpdate()
         {
-            if (_sm == null || _opacidad <= 0f)
+            if (_sm == null || (_opacidad <= 0f && _objetivo <= 0f))
                 return;
 
             Transform cabeza = _sm.cabeza;
             transform.SetPositionAndRotation(cabeza.position + cabeza.forward * Distancia, cabeza.rotation);
 
-            float duracion = _sm.duracionFundidoEscena;
-            AplicarOpacidad(duracion > 0f ? Mathf.MoveTowards(_opacidad, 0f, Time.unscaledDeltaTime / duracion) : 0f);
+            if (Mathf.Approximately(_opacidad, _objetivo))
+                return;
+
+            float duracion = _objetivo > _opacidad ? _duracionANegro : _sm.duracionFundidoEscena;
+            AplicarOpacidad(duracion > 0f ? Mathf.MoveTowards(_opacidad, _objetivo, Time.unscaledDeltaTime / duracion) : _objetivo);
         }
 
         private void AplicarOpacidad(float opacidad)

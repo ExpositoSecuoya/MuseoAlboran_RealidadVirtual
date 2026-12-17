@@ -66,9 +66,22 @@ namespace VR360
             public float inicioVideoVoz = -1f;
         }
 
+        /// <summary>Tramos de locución de un idioma, copiados de su pista de locución en la Timeline.</summary>
+        [Serializable]
+        public class TramosIdioma
+        {
+            [Tooltip("Código del idioma, como en la base de datos de idiomas.")]
+            public string codigo;
+
+            public List<Tramo> tramos = new List<Tramo>();
+        }
+
         [Header("Locución")]
-        [Tooltip("Tramos en los que habla, en orden. Si está vacío se usa el único tramo de arriba (Inicio y Duración).")]
+        [Tooltip("Tramos en los que habla, en orden: los de la vista previa del Editor y los que se usan si el idioma elegido no tiene los suyos. Si está vacío se usa el único tramo de arriba (Inicio y Duración).")]
         [SerializeField] private List<Tramo> tramos = new List<Tramo>();
+
+        [Tooltip("Tramos de cada idioma. Los rellena la Timeline del Editor (grupo Locuciones); en juego se usan los del idioma elegido.")]
+        [SerializeField] private List<TramosIdioma> tramosPorIdioma = new List<TramosIdioma>();
 
         [Tooltip("Segundos que la pompa ya está entera antes de que empiece la voz.")]
         [SerializeField, Min(0f)] private float margenAntesVoz = 0.3f;
@@ -129,6 +142,11 @@ namespace VR360
         private float _fase;
         private int _tramoSonoEntrada = -1;
         private int _tramoSonoSalida = -1;
+        private SceneManager _sm;
+        [NonSerialized] private List<Tramo> _tramosEnUso;
+
+        /// <summary>Tramos que se están usando: los del idioma elegido en juego, o los de la vista previa.</summary>
+        private List<Tramo> TramosEnUso => _tramosEnUso ?? tramos;
 
         public float Proporcion
         {
@@ -137,6 +155,7 @@ namespace VR360
         }
 
         public IReadOnlyList<Tramo> Tramos => tramos;
+        public IReadOnlyList<TramosIdioma> TramosPorIdioma => tramosPorIdioma;
         public string[] IdiomasReferencia => idiomasReferencia;
 
         /// <summary>
@@ -150,14 +169,15 @@ namespace VR360
             return Application.isPlaying && Time.frameCount - _frameEnSuSitio <= 1;
         }
 
-        protected override int NumeroVentanas => tramos.Count > 0 ? tramos.Count : base.NumeroVentanas;
+        protected override int NumeroVentanas => TramosEnUso.Count > 0 ? TramosEnUso.Count : base.NumeroVentanas;
 
         protected override Ventana ObtenerVentana(int indice)
         {
-            if (tramos.Count == 0)
+            List<Tramo> enUso = TramosEnUso;
+            if (enUso.Count == 0)
                 return base.ObtenerVentana(indice);
 
-            Tramo tramo = tramos[indice];
+            Tramo tramo = enUso[indice];
             float inicioVentana = Mathf.Max(0f, tramo.inicioVoz - margenAntesVoz - tramo.duracionEntrada);
             float inicioVideoVoz = tramo.inicioVideoVoz >= 0f ? tramo.inicioVideoVoz : tramo.inicioVoz;
             float finVentana = tramo.finVoz + margenDespuesVoz + tramo.duracionSalida;
@@ -180,7 +200,56 @@ namespace VR360
             _tramoSonoEntrada = -1;
             _tramoSonoSalida = -1;
             Emitir(false);
+
+            if (Application.isPlaying && _sm == null)
+            {
+                _sm = SceneManager.Instancia;
+                if (_sm != null)
+                {
+                    _sm.OnIdiomaCambiado += UsarIdioma;
+                    _sm.OnEstadoCambiado += AlCambiarEstado;
+                    UsarIdioma(_sm.IdiomaActual);
+                }
+            }
+
             base.Inicializar();
+        }
+
+        private void OnDestroy()
+        {
+            if (_sm == null)
+                return;
+
+            _sm.OnIdiomaCambiado -= UsarIdioma;
+            _sm.OnEstadoCambiado -= AlCambiarEstado;
+        }
+
+        private void AlCambiarEstado(Estado anterior, Estado nuevo)
+        {
+            if (nuevo == Estado.Reproduciendo)
+                UsarIdioma(_sm.IdiomaActual);
+        }
+
+        /// <summary>Usa los tramos de ese idioma; si no los tiene, los de «es» y, si tampoco, la lista general.</summary>
+        private void UsarIdioma(LanguageEntry idioma)
+        {
+            List<Tramo> elegidos = BuscarTramos(idioma != null ? idioma.codigo : null) ?? BuscarTramos("es");
+            if (elegidos == _tramosEnUso)
+                return;
+
+            _tramosEnUso = elegidos;
+            _tramoSonoEntrada = -1;
+            _tramoSonoSalida = -1;
+        }
+
+        private List<Tramo> BuscarTramos(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                return null;
+            foreach (TramosIdioma idioma in tramosPorIdioma)
+                if (idioma.codigo == codigo && idioma.tramos.Count > 0)
+                    return idioma.tramos;
+            return null;
         }
 
         /// <summary>
@@ -198,6 +267,38 @@ namespace VR360
             tramos = new List<Tramo>(nuevos);
             tramos.Sort((a, b) => a.inicioVoz.CompareTo(b.inicioVoz));
             return true;
+        }
+
+        /// <summary>
+        /// Sustituye los tramos de un idioma (lo usa la Timeline del Editor, con la pista de locución de cada
+        /// subgrupo de idioma). Devuelve true si ha cambiado algo.
+        /// </summary>
+        public bool EstablecerTramos(string codigo, IList<Tramo> nuevos)
+        {
+            TramosIdioma idioma = tramosPorIdioma.Find(t => t.codigo == codigo);
+            if (idioma == null)
+            {
+                idioma = new TramosIdioma { codigo = codigo };
+                tramosPorIdioma.Add(idioma);
+            }
+            else
+            {
+                bool igual = nuevos.Count == idioma.tramos.Count;
+                for (int i = 0; igual && i < nuevos.Count; i++)
+                    igual = JsonUtility.ToJson(nuevos[i]) == JsonUtility.ToJson(idioma.tramos[i]);
+                if (igual)
+                    return false;
+            }
+
+            idioma.tramos = new List<Tramo>(nuevos);
+            idioma.tramos.Sort((a, b) => a.inicioVoz.CompareTo(b.inicioVoz));
+            return true;
+        }
+
+        /// <summary>Quita los tramos de los idiomas que ya no están en la lista. Devuelve true si ha quitado alguno.</summary>
+        public bool QuitarIdiomasSalvo(ICollection<string> codigos)
+        {
+            return tramosPorIdioma.RemoveAll(t => !codigos.Contains(t.codigo)) > 0;
         }
 
         /// <summary>
@@ -262,7 +363,8 @@ namespace VR360
 
         protected override void AplicarAparicion(float visible, bool saliendo, bool reproduciendo)
         {
-            Tramo tramo = tramos.Count > 0 ? tramos[VentanaActual.indice] : null;
+            List<Tramo> enUso = TramosEnUso;
+            Tramo tramo = enUso.Count > 0 ? enUso[VentanaActual.indice] : null;
             Entrada entrada = tramo != null ? tramo.entrada : Entrada.Hinchar;
             Salida salida = tramo != null ? tramo.salida : Salida.Estallar;
 
@@ -482,7 +584,7 @@ namespace VR360
                 return;
 
             // Trayectorias de los vuelos: verde la llegada, naranja la salida.
-            foreach (Tramo tramo in tramos)
+            foreach (Tramo tramo in TramosEnUso)
             {
                 if (tramo.entrada == Entrada.LlegarVolando)
                 {

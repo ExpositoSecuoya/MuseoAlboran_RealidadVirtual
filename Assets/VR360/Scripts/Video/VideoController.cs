@@ -5,25 +5,26 @@ using UnityEngine.Video;
 namespace VR360
 {
     /// <summary>
-    /// Reproduce el vídeo 360 común y el audio del idioma elegido. El audio es el reloj maestro,
-    /// así cambiar de idioma es solo cambiar de clip en el mismo segundo.
+    /// Reproduce el vídeo 360 común siguiendo el reloj de la Timeline de la experiencia
+    /// (<see cref="TimelineExperiencia"/>), que es la que reproduce las voces de cada idioma. Aquí solo se
+    /// controlan el arranque y la pausa (con fundido del volumen de la fuente de voz) y la sincronía del vídeo.
     /// </summary>
     public class VideoController : MonoBehaviour
     {
         // Tiempo que se espera a un salto en curso; un vídeo pesado puede tardar varios segundos.
         private const float SegundosMaximosSalto = 10f;
 
+        // Un poco antes del final al saltar, para no disparar el fin justo al llegar.
+        private const double MargenFinalSalto = 0.1d;
+
         [Tooltip("Reproductor del vídeo 360, sin pista de audio.")]
         [SerializeField] private VideoPlayer videoPlayer;
 
-        [Tooltip("Fuente 2D que reproduce el audio del idioma elegido.")]
+        [Tooltip("Fuente 2D a la que están enlazadas las pistas de voz de la Timeline. Su volumen hace los fundidos.")]
         [SerializeField] private AudioSource audioSource;
 
         [Tooltip("RenderTexture 2:1 que usa el material del skybox.")]
         [SerializeField] private RenderTexture texturaVideo;
-
-        /// <summary>Se emite cada vez que el audio (o el vídeo, si no hay audio) vuelve a 0 en bucle.</summary>
-        public event Action OnBucleCompletado;
 
         public bool EstaPreparado { get; private set; }
 
@@ -33,53 +34,22 @@ namespace VR360
         /// <summary>Frames de vídeo que el decodificador no ha llegado a tiempo de entregar.</summary>
         public int FramesPerdidos { get; private set; }
 
-        /// <summary>Saltos forzados del vídeo para recuperar la sincronía con el audio.</summary>
+        /// <summary>Saltos forzados del vídeo para recuperar la sincronía con la Timeline.</summary>
         public int SaltosForzados { get; private set; }
 
-        /// <summary>Tiempo actual en segundos: el del audio o, si no hay audio, el del vídeo.</summary>
-        public double TiempoActual
-        {
-            get
-            {
-                if (!EstaReproduciendo)
-                    return _tiempoPausado;
-                if (TieneAudio)
-                    return (double)audioSource.timeSamples / audioSource.clip.frequency;
-                return EstaPreparado ? videoPlayer.time : _tiempoPausado;
-            }
-        }
+        /// <summary>Tiempo actual en segundos: el de la Timeline de la experiencia.</summary>
+        public double TiempoActual => _timeline != null ? _timeline.Tiempo : 0d;
 
-        /// <summary>Diferencia en segundos entre audio y vídeo, teniendo en cuenta el salto del bucle.</summary>
-        public double DesfaseActual
-        {
-            get
-            {
-                if (!EstaPreparado || !TieneAudio)
-                    return 0d;
+        /// <summary>Diferencia en segundos entre la Timeline y el vídeo.</summary>
+        public double DesfaseActual => EstaPreparado && _timeline != null ? Math.Abs(TiempoActual - videoPlayer.time) : 0d;
 
-                double desfase = Math.Abs(TiempoActual - videoPlayer.time);
-                double duracion = videoPlayer.length;
-                return duracion > 0d ? Math.Min(desfase, Math.Abs(duracion - desfase)) : desfase;
-            }
-        }
+        /// <summary>Duración en segundos: la de la Timeline.</summary>
+        public double Duracion => _timeline != null ? _timeline.Duracion : 0d;
 
-        /// <summary>Duración en segundos: la del audio o, si no hay audio, la del vídeo (0 si aún no se conoce).</summary>
-        public double Duracion
-        {
-            get
-            {
-                if (TieneAudio)
-                    return audioSource.clip.length;
-                return EstaPreparado ? videoPlayer.length : 0d;
-            }
-        }
-
-        private bool TieneAudio => audioSource.clip != null;
-        private bool AudioEsMaestro => TieneAudio && _sm.modoSincronizacion == ModoSincronizacion.AudioMaestro;
+        private bool TimelineEsMaestra => _sm.modoSincronizacion == ModoSincronizacion.TimelineMaestra;
 
         private SceneManager _sm;
-        private double _tiempoPausado;
-        private int _ultimosSamples;
+        private TimelineExperiencia _timeline;
         private float _volumenObjetivo;
         private bool _pausaTrasFundido;
         private float _proximaResincronizacion;
@@ -88,6 +58,7 @@ namespace VR360
         public void Inicializar(SceneManager sceneManager)
         {
             _sm = sceneManager;
+            _timeline = _sm.timelineExperiencia;
 
             videoPlayer.playOnAwake = false;
             videoPlayer.waitForFirstFrame = true;
@@ -95,26 +66,26 @@ namespace VR360
             videoPlayer.renderMode = VideoRenderMode.RenderTexture;
             videoPlayer.targetTexture = texturaVideo;
             videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
-            videoPlayer.isLooping = _sm.reproducirEnBucle;
+            videoPlayer.isLooping = false;
+            videoPlayer.timeReference = TimelineEsMaestra ? VideoTimeReference.ExternalTime : VideoTimeReference.InternalTime;
             videoPlayer.prepareCompleted += AlPrepararVideo;
             videoPlayer.errorReceived += AlFallarVideo;
-            videoPlayer.loopPointReached += AlLlegarAlFinDelVideo;
             videoPlayer.seekCompleted += AlCompletarSalto;
             videoPlayer.frameDropped += AlPerderFrame;
 
+            // El clip lo pone la Timeline; la fuente solo aporta salida 2D y volumen para los fundidos.
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
-            audioSource.loop = _sm.reproducirEnBucle;
+            audioSource.loop = false;
+            audioSource.clip = null;
             audioSource.volume = 0f;
 
             LimpiarTextura();
         }
 
-        /// <summary>Prepara el vídeo y deja vídeo y audio en pausa en el segundo 0.</summary>
-        public void Preparar(LanguageEntry entrada)
+        /// <summary>Prepara el vídeo y lo deja en pausa en el segundo 0.</summary>
+        public void Preparar()
         {
-            AsignarClip(entrada);
-
             LanguageDatabase baseDatos = _sm.idiomas;
             if (baseDatos.origenVideo == OrigenVideo.VideoClip)
             {
@@ -130,19 +101,40 @@ namespace VR360
             videoPlayer.Prepare();
         }
 
-        /// <summary>Reanuda vídeo y audio en el mismo frame, con fundido de entrada del volumen.</summary>
+        /// <summary>
+        /// Arranca la Timeline (con la voz del idioma actual) y el vídeo en el mismo frame, con fundido de
+        /// entrada del volumen. Reconstruye el grafo de la Timeline: llamarlo durante una transición.
+        /// </summary>
         public void Reanudar()
         {
-            Arrancar(1f);
+            _pausaTrasFundido = false;
+            _volumenObjetivo = 1f;
+
+            if (EstaReproduciendo)
+                return;
+
+            double tiempo = TiempoActual;
+            if (Duracion > 0d && tiempo >= Duracion - MargenFinalSalto)
+                tiempo = 0d;
+
+            EstaReproduciendo = true;
+            audioSource.volume = 0f;
+            if (_timeline != null)
+                _timeline.Reproducir(tiempo);
+
+            if (EstaPreparado)
+            {
+                // Al congelar un frame el vídeo se adelanta un poco: se alinea antes de arrancar.
+                if (Math.Abs(videoPlayer.time - tiempo) > _sm.umbralDesincronizacion)
+                    videoPlayer.time = tiempo;
+
+                if (TimelineEsMaestra)
+                    videoPlayer.externalReferenceTime = tiempo;
+                videoPlayer.Play();
+            }
         }
 
-        /// <summary>Reanuda con el audio a volumen cero, para que el reloj siga corriendo sin que se oiga.</summary>
-        public void ReanudarSilenciado()
-        {
-            Arrancar(0f);
-        }
-
-        /// <summary>Pausa vídeo y audio conservando el tiempo, con fundido de salida salvo que sea instantánea.</summary>
+        /// <summary>Pausa Timeline y vídeo conservando el tiempo, con fundido de salida salvo que sea instantánea.</summary>
         public void Pausar(bool instantanea = false)
         {
             if (!EstaReproduciendo)
@@ -155,46 +147,27 @@ namespace VR360
                 _pausaTrasFundido = true;
         }
 
-        /// <summary>Cambia al audio de otro idioma en el mismo segundo, sin alterar si estaba sonando o no.</summary>
-        public void CambiarAudio(LanguageEntry entrada)
-        {
-            double tiempo = TiempoActual;
-            bool sonaba = EstaReproduciendo;
-
-            audioSource.Stop();
-            AsignarClip(entrada);
-            _tiempoPausado = tiempo;
-
-            if (!TieneAudio)
-                return;
-
-            FijarTiempoAudio(tiempo);
-            if (sonaba)
-                audioSource.Play();
-        }
-
         /// <summary>
-        /// Lleva vídeo y audio al segundo indicado sin cambiar si sonaban o no. Herramienta de pruebas
+        /// Lleva Timeline y vídeo al segundo indicado sin cambiar si avanzan o no. Herramienta de pruebas
         /// para no tener que ver el vídeo entero; los subtítulos y las apariciones siguen al nuevo tiempo.
+        /// Las señales de la Timeline que quedan en medio del salto no se disparan.
         /// </summary>
         public void IrA(double segundos)
         {
             double duracion = Duracion;
-            // Un poco antes del final, para no disparar el fin o el bucle justo al llegar.
             if (duracion > 0d)
-                segundos = Math.Min(segundos, duracion - 0.1d);
+                segundos = Math.Min(segundos, duracion - MargenFinalSalto);
             segundos = Math.Max(0d, segundos);
 
-            _tiempoPausado = segundos;
-            if (TieneAudio)
-                FijarTiempoAudio(segundos);
+            if (_timeline != null)
+                _timeline.IrA(segundos);
 
             if (!EstaPreparado)
                 return;
 
             if (EstaReproduciendo)
             {
-                if (AudioEsMaestro)
+                if (TimelineEsMaestra)
                     videoPlayer.externalReferenceTime = segundos;
                 videoPlayer.time = segundos;
                 if (!videoPlayer.isPlaying)
@@ -209,18 +182,16 @@ namespace VR360
             }
         }
 
-        /// <summary>Lleva vídeo y audio al segundo 0 y los deja en pausa.</summary>
+        /// <summary>Lleva Timeline y vídeo al segundo 0 y los deja parados, con la Timeline evaluada.</summary>
         public void ResetearAlInicio()
         {
             _pausaTrasFundido = false;
             _volumenObjetivo = 0f;
-            _tiempoPausado = 0d;
             EstaReproduciendo = false;
-
-            audioSource.Stop();
             audioSource.volume = 0f;
-            if (TieneAudio)
-                FijarTiempoAudio(0d);
+
+            if (_timeline != null)
+                _timeline.Detener(0d);
 
             if (EstaPreparado)
                 MostrarFrameActual();
@@ -233,56 +204,18 @@ namespace VR360
 
             ActualizarFundido();
 
-            if (!EstaReproduciendo)
-                return;
-
-            if (TieneAudio)
-                ComprobarBucleYFin();
-
             if (EstaReproduciendo)
                 Sincronizar();
-        }
-
-        private void Arrancar(float volumen)
-        {
-            _pausaTrasFundido = false;
-            _volumenObjetivo = volumen;
-
-            if (EstaReproduciendo)
-                return;
-
-            if (TieneAudio && _tiempoPausado >= audioSource.clip.length)
-                _tiempoPausado = 0d;
-
-            EstaReproduciendo = true;
-
-            if (TieneAudio)
-            {
-                audioSource.volume = 0f;
-                FijarTiempoAudio(_tiempoPausado);
-                audioSource.Play();
-            }
-
-            if (EstaPreparado)
-            {
-                // Al congelar un frame el vídeo se adelanta un poco: se alinea antes de arrancar.
-                if (Math.Abs(videoPlayer.time - _tiempoPausado) > _sm.umbralDesincronizacion)
-                    videoPlayer.time = _tiempoPausado;
-
-                if (AudioEsMaestro)
-                    videoPlayer.externalReferenceTime = _tiempoPausado;
-                videoPlayer.Play();
-            }
         }
 
         private void DetenerAhora()
         {
             _pausaTrasFundido = false;
-            _tiempoPausado = TiempoActual;
             EstaReproduciendo = false;
 
             audioSource.volume = 0f;
-            audioSource.Pause();
+            if (_timeline != null)
+                _timeline.Pausar();
             if (EstaPreparado)
                 videoPlayer.Pause();
         }
@@ -297,30 +230,12 @@ namespace VR360
                 DetenerAhora();
         }
 
-        private void ComprobarBucleYFin()
-        {
-            int samples = audioSource.timeSamples;
-
-            // Solo un salto grande es el bucle; una corrección de sincronía retrocede muy poco.
-            if (samples < _ultimosSamples - audioSource.clip.samples / 2)
-                OnBucleCompletado?.Invoke();
-            _ultimosSamples = samples;
-
-            if (!_sm.reproducirEnBucle && !audioSource.isPlaying && Application.isFocused)
-            {
-                _tiempoPausado = audioSource.clip.length;
-                EstaReproduciendo = false;
-                if (EstaPreparado)
-                    videoPlayer.Pause();
-            }
-        }
-
         private void Sincronizar()
         {
-            if (!EstaPreparado)
+            if (!EstaPreparado || _timeline == null)
                 return;
 
-            if (AudioEsMaestro)
+            if (TimelineEsMaestra)
             {
                 double tiempo = TiempoActual;
                 videoPlayer.externalReferenceTime = tiempo;
@@ -335,9 +250,10 @@ namespace VR360
                     _proximaResincronizacion = Time.unscaledTime + SegundosMaximosSalto;
                 }
             }
-            else if (TieneAudio && DesfaseActual > _sm.umbralDesincronizacion)
+            else if (DesfaseActual > _sm.umbralDesincronizacion && videoPlayer.isPlaying)
             {
-                FijarTiempoAudio(videoPlayer.time);
+                // Vídeo maestro: se corrige el tiempo de la Timeline (y con él la voz) hacia el del vídeo.
+                _timeline.IrA(videoPlayer.time);
             }
         }
 
@@ -349,24 +265,6 @@ namespace VR360
         private void AlPerderFrame(VideoPlayer reproductor)
         {
             FramesPerdidos++;
-        }
-
-        private void AsignarClip(LanguageEntry entrada)
-        {
-            audioSource.clip = entrada != null ? entrada.audio : null;
-            _ultimosSamples = 0;
-
-            if (entrada != null && entrada.audio == null)
-                Debug.LogWarning($"[VR360] El idioma '{entrada.codigo}' no tiene audio asignado; se reproduce solo el vídeo.", this);
-
-            videoPlayer.timeReference = AudioEsMaestro ? VideoTimeReference.ExternalTime : VideoTimeReference.InternalTime;
-        }
-
-        private void FijarTiempoAudio(double segundos)
-        {
-            AudioClip clip = audioSource.clip;
-            audioSource.timeSamples = Mathf.Clamp((int)(segundos * clip.frequency), 0, clip.samples - 1);
-            _ultimosSamples = audioSource.timeSamples;
         }
 
         private void AlPrepararVideo(VideoPlayer reproductor)
@@ -386,7 +284,7 @@ namespace VR360
         }
 
         /// <summary>
-        /// Lleva el vídeo a su tiempo de pausa y lo deja congelado ahí. Un VideoPlayer preparado o
+        /// Lleva el vídeo al tiempo de la Timeline y lo deja congelado ahí. Un VideoPlayer preparado o
         /// en pausa no refresca la textura por sí solo, así que reproduce hasta el primer frame listo.
         /// </summary>
         private void MostrarFrameActual()
@@ -394,16 +292,17 @@ namespace VR360
             videoPlayer.frameReady -= AlMostrarFrame;
             videoPlayer.frameReady += AlMostrarFrame;
             videoPlayer.sendFrameReadyEvents = true;
-            if (AudioEsMaestro)
-                videoPlayer.externalReferenceTime = _tiempoPausado;
-            videoPlayer.time = _tiempoPausado;
+            double tiempo = TiempoActual;
+            if (TimelineEsMaestra)
+                videoPlayer.externalReferenceTime = tiempo;
+            videoPlayer.time = tiempo;
             videoPlayer.Play();
         }
 
         private void AlMostrarFrame(VideoPlayer reproductor, long frame)
         {
             // Puede llegar un frame anterior al salto; pausar ahí lo cancelaría y dejaría la imagen vieja.
-            if (!EstaReproduciendo && Math.Abs(reproductor.time - _tiempoPausado) > _sm.umbralResincronizarVideo)
+            if (!EstaReproduciendo && Math.Abs(reproductor.time - TiempoActual) > _sm.umbralResincronizarVideo)
                 return;
 
             reproductor.frameReady -= AlMostrarFrame;
@@ -414,26 +313,14 @@ namespace VR360
 
         private void AvisarSiDuracionesDifieren()
         {
-            foreach (LanguageEntry entrada in _sm.idiomas.entradas)
-            {
-                if (entrada.audio == null)
-                    continue;
-
-                double diferencia = Math.Abs(entrada.audio.length - videoPlayer.length);
-                if (diferencia > _sm.toleranciaDuracionAudioVideo)
-                    Debug.LogWarning($"[VR360] El audio '{entrada.codigo}' dura {entrada.audio.length:F2} s y el vídeo {videoPlayer.length:F2} s (diferencia de {diferencia:F2} s).", this);
-            }
+            double diferencia = Math.Abs(Duracion - videoPlayer.length);
+            if (Duracion > 0d && diferencia > _sm.toleranciaDuracionAudioVideo)
+                Debug.LogWarning($"[VR360] La Timeline dura {Duracion:F2} s y el vídeo {videoPlayer.length:F2} s (diferencia de {diferencia:F2} s).", this);
         }
 
         private void AlFallarVideo(VideoPlayer reproductor, string mensaje)
         {
             Debug.LogError($"[VR360] No se puede reproducir el vídeo '{reproductor.url}': {mensaje}", this);
-        }
-
-        private void AlLlegarAlFinDelVideo(VideoPlayer reproductor)
-        {
-            if (!TieneAudio && _sm.reproducirEnBucle)
-                OnBucleCompletado?.Invoke();
         }
 
         private void LimpiarTextura()
