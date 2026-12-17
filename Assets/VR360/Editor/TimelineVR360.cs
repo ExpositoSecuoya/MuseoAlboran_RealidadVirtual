@@ -413,7 +413,7 @@ namespace VR360.EditorTools
             }
         }
 
-        /// <summary>Fuente 2D del VideoController a la que se enlazan las voces (así siguen funcionando sus fundidos).</summary>
+        /// <summary>Fuente del VideoController (la de la pompa, espacializada) a la que se enlazan las voces; así siguen funcionando sus fundidos.</summary>
         private static AudioSource FuenteVoz(SceneManager sceneManager)
         {
             if (sceneManager == null || sceneManager.videoController == null)

@@ -20,7 +20,7 @@ namespace VR360
         [Tooltip("Reproductor del vídeo 360, sin pista de audio.")]
         [SerializeField] private VideoPlayer videoPlayer;
 
-        [Tooltip("Fuente 2D a la que están enlazadas las pistas de voz de la Timeline. Su volumen hace los fundidos.")]
+        [Tooltip("Fuente a la que están enlazadas las pistas de voz de la Timeline: la de la pompa de la presentadora, espacializada (su configuración 3D se respeta). Su volumen hace los fundidos, también de los demás sonidos de la pompa.")]
         [SerializeField] private AudioSource audioSource;
 
         [Tooltip("RenderTexture 2:1 que usa el material del skybox.")]
@@ -73,9 +73,8 @@ namespace VR360
             videoPlayer.seekCompleted += AlCompletarSalto;
             videoPlayer.frameDropped += AlPerderFrame;
 
-            // El clip lo pone la Timeline; la fuente solo aporta salida 2D y volumen para los fundidos.
+            // El clip lo pone la Timeline; la fuente aporta su espacialización (la voz sale de la pompa) y el volumen para los fundidos.
             audioSource.playOnAwake = false;
-            audioSource.spatialBlend = 0f;
             audioSource.loop = false;
             audioSource.clip = null;
             audioSource.volume = 0f;
