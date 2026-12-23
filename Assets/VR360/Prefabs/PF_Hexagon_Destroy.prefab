@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4442340671046594397}
   - component: {fileID: 3426184405904591953}
   m_Layer: 0
-  m_Name: Hexagon_Destroy
+  m_Name: PF_Hexagon_Destroy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
