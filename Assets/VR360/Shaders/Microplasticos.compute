@@ -1,0 +1,346 @@
+// Microplásticos en suspensión: una simulación simplificada del agua alrededor del visitante y las partículas
+// que se dejan llevar por ella. Las manos solo empujan el agua; ninguna partícula comprueba dónde hay una mano.
+// Lo reparte todo el componente Microplasticos, en el orden en que están los kernels.
+
+#pragma kernel LimpiarAgua
+#pragma kernel Advectar
+#pragma kernel Rotacional
+#pragma kernel Confinar
+#pragma kernel Divergencia
+#pragma kernel Presion
+#pragma kernel Proyectar
+#pragma kernel LimpiarParticulas
+#pragma kernel MoverParticulas
+
+#define MAX_PUNTOS 32
+#define TAU 6.28318530718
+
+// ---------- Agua ----------
+
+Texture3D<float4> _VelocidadLeer;
+SamplerState sampler_LinearClamp;
+Texture3D<float4> _RotacionalLeer;
+Texture3D<float> _DivergenciaLeer;
+Texture3D<float> _PresionLeer;
+RWTexture3D<float4> _VelocidadEscribir;
+RWTexture3D<float4> _RotacionalEscribir;
+RWTexture3D<float> _DivergenciaEscribir;
+RWTexture3D<float> _PresionEscribir;
+
+int _Resolucion;
+float _Celda;               // Lado de una celda, en metros.
+float3 _Origen;             // Esquina mínima de la rejilla en el mundo.
+float3 _OrigenPrevio;       // La del frame anterior: la rejilla sigue al visitante a saltos de celda.
+int3 _Salto;                // Celdas que se ha movido la rejilla desde el frame anterior.
+float _Delta;
+float _Amortiguacion;
+float _Remolinos;
+float _VelocidadMaxima;
+float _Arrastre;
+int _NumPuntos;
+float4 _PuntoPosicion[MAX_PUNTOS];      // xyz: posición. w: radio.
+float4 _PuntoAnterior[MAX_PUNTOS];
+float4 _PuntoVelocidad[MAX_PUNTOS];
+
+int3 Limitar(int3 celda)
+{
+    return clamp(celda, 0, _Resolucion - 1);
+}
+
+float3 LeerVelocidad(int3 celda)
+{
+    return _VelocidadLeer[Limitar(celda)].xyz;
+}
+
+float3 LimitarVelocidad(float3 v)
+{
+    float rapidez = length(v);
+    return rapidez > _VelocidadMaxima ? v * (_VelocidadMaxima / rapidez) : v;
+}
+
+// 1 dentro de la rejilla y 0 en el borde, para que el agua no termine de golpe.
+float MascaraBorde(float3 uvw)
+{
+    float3 alBorde = min(uvw, 1.0 - uvw) * 8.0;
+    return smoothstep(0.0, 1.0, saturate(min(alBorde.x, min(alBorde.y, alBorde.z))));
+}
+
+float3 MuestrearAgua(float3 posicion, float3 origen)
+{
+    float3 uvw = (posicion - origen) / (_Celda * _Resolucion);
+    if (any(uvw < 0.0) || any(uvw > 1.0))
+        return 0.0;
+    return _VelocidadLeer.SampleLevel(sampler_LinearClamp, uvw, 0).xyz;
+}
+
+[numthreads(4, 4, 4)]
+void LimpiarAgua(uint3 id : SV_DispatchThreadID)
+{
+    _VelocidadEscribir[id] = 0.0;
+    _PresionEscribir[id] = 0.0;
+}
+
+// El agua se transporta a sí misma, se va calmando y recibe el empuje de las manos.
+[numthreads(4, 4, 4)]
+void Advectar(uint3 id : SV_DispatchThreadID)
+{
+    float3 posicion = _Origen + (id + 0.5) * _Celda;
+    float3 origen = posicion - MuestrearAgua(posicion, _OrigenPrevio) * _Delta;
+    float3 v = MuestrearAgua(origen, _OrigenPrevio) * exp(-_Amortiguacion * _Delta);
+
+    float pesoTotal = 0.0;
+    float3 empuje = 0.0;
+    for (int i = 0; i < _NumPuntos; i++)
+    {
+        // Distancia al recorrido del punto en este frame: una mano rápida no deja huecos.
+        float3 a = _PuntoAnterior[i].xyz;
+        float3 ab = _PuntoPosicion[i].xyz - a;
+        float t = saturate(dot(posicion - a, ab) / max(dot(ab, ab), 1e-8));
+        float3 d = posicion - (a + ab * t);
+        float radio = _PuntoPosicion[i].w;
+        float peso = exp(-2.0 * dot(d, d) / (radio * radio));
+        pesoTotal += peso;
+        empuje += _PuntoVelocidad[i].xyz * peso;
+    }
+
+    if (pesoTotal > 1e-4)
+        v = lerp(v, empuje / pesoTotal, 1.0 - exp(-saturate(pesoTotal) * _Arrastre * _Delta));
+
+    v *= MascaraBorde((id + 0.5) / _Resolucion);
+    _VelocidadEscribir[id] = float4(LimitarVelocidad(v), 0.0);
+}
+
+[numthreads(4, 4, 4)]
+void Rotacional(uint3 id : SV_DispatchThreadID)
+{
+    int3 c = id;
+    float3 dx = LeerVelocidad(c + int3(1, 0, 0)) - LeerVelocidad(c - int3(1, 0, 0));
+    float3 dy = LeerVelocidad(c + int3(0, 1, 0)) - LeerVelocidad(c - int3(0, 1, 0));
+    float3 dz = LeerVelocidad(c + int3(0, 0, 1)) - LeerVelocidad(c - int3(0, 0, 1));
+    float3 w = float3(dy.z - dz.y, dz.x - dx.z, dx.y - dy.x) / (2.0 * _Celda);
+    _RotacionalEscribir[id] = float4(w, length(w));
+}
+
+// Refuerza los remolinos pequeños, que una rejilla tan gruesa borraría enseguida.
+[numthreads(4, 4, 4)]
+void Confinar(uint3 id : SV_DispatchThreadID)
+{
+    int3 c = id;
+    float3 gradiente = float3(
+        _RotacionalLeer[Limitar(c + int3(1, 0, 0))].w - _RotacionalLeer[Limitar(c - int3(1, 0, 0))].w,
+        _RotacionalLeer[Limitar(c + int3(0, 1, 0))].w - _RotacionalLeer[Limitar(c - int3(0, 1, 0))].w,
+        _RotacionalLeer[Limitar(c + int3(0, 0, 1))].w - _RotacionalLeer[Limitar(c - int3(0, 0, 1))].w);
+    float3 n = gradiente / (length(gradiente) + 1e-4);
+    float3 fuerza = _Remolinos * _Celda * cross(n, _RotacionalLeer[c].xyz);
+    float3 v = _VelocidadLeer[c].xyz + fuerza * _Delta;
+    _VelocidadEscribir[id] = float4(LimitarVelocidad(v), 0.0);
+}
+
+[numthreads(4, 4, 4)]
+void Divergencia(uint3 id : SV_DispatchThreadID)
+{
+    int3 c = id;
+    float d = LeerVelocidad(c + int3(1, 0, 0)).x - LeerVelocidad(c - int3(1, 0, 0)).x
+            + LeerVelocidad(c + int3(0, 1, 0)).y - LeerVelocidad(c - int3(0, 1, 0)).y
+            + LeerVelocidad(c + int3(0, 0, 1)).z - LeerVelocidad(c - int3(0, 0, 1)).z;
+    _DivergenciaEscribir[id] = d / (2.0 * _Celda);
+    // Se parte de la presión del frame anterior: así bastan pocas iteraciones.
+    _PresionEscribir[id] = _PresionLeer[Limitar(c + _Salto)];
+}
+
+[numthreads(4, 4, 4)]
+void Presion(uint3 id : SV_DispatchThreadID)
+{
+    int3 c = id;
+    float suma = _PresionLeer[Limitar(c + int3(1, 0, 0))] + _PresionLeer[Limitar(c - int3(1, 0, 0))]
+               + _PresionLeer[Limitar(c + int3(0, 1, 0))] + _PresionLeer[Limitar(c - int3(0, 1, 0))]
+               + _PresionLeer[Limitar(c + int3(0, 0, 1))] + _PresionLeer[Limitar(c - int3(0, 0, 1))];
+    _PresionEscribir[id] = (suma - _DivergenciaLeer[c] * _Celda * _Celda) / 6.0;
+}
+
+// Deja el agua incompresible: lo que la mano empuja por delante tiene que volver por los lados, en remolinos.
+[numthreads(4, 4, 4)]
+void Proyectar(uint3 id : SV_DispatchThreadID)
+{
+    int3 c = id;
+    float3 gradiente = float3(
+        _PresionLeer[Limitar(c + int3(1, 0, 0))] - _PresionLeer[Limitar(c - int3(1, 0, 0))],
+        _PresionLeer[Limitar(c + int3(0, 1, 0))] - _PresionLeer[Limitar(c - int3(0, 1, 0))],
+        _PresionLeer[Limitar(c + int3(0, 0, 1))] - _PresionLeer[Limitar(c - int3(0, 0, 1))]) / (2.0 * _Celda);
+    _VelocidadEscribir[id] = float4(LimitarVelocidad(_VelocidadLeer[c].xyz - gradiente), 0.0);
+}
+
+// ---------- Partículas ----------
+
+// Lo que lee el shader de dibujo (Microplasticos.hlsl).
+struct Dibujo
+{
+    float4 posicion;        // xyz: centro en el mundo. w: lado en metros; 0 si no hay partícula.
+    float4 giro;            // Cuaternión.
+};
+
+struct Estado
+{
+    float3 velocidad;
+    float edad;             // Segundos desde que apareció; negativa si el hueco está libre.
+    float escala;           // 0-1: crece al aparecer y encoge al desaparecer.
+    float angulo;
+    float2 relleno;
+};
+
+RWStructuredBuffer<Dibujo> _Dibujo;
+RWStructuredBuffer<Estado> _Estado;
+RWStructuredBuffer<uint> _Contador;     // Huecos libres que ya han pedido partícula en este frame.
+
+uint _MaxParticulas;
+uint _Nacen;
+uint _Semilla;
+uint _AguaActiva;
+float _Tiempo;
+float3 _Centro;                         // Cabeza del visitante.
+float _Radio;
+float _Reparto;
+float _TiempoVida;
+float _VariacionVida;
+float _TiempoCrecer;
+float _TiempoEncoger;
+float2 _Tamano;                         // Lado mínimo y máximo.
+float _TamanoAngular;
+float2 _Cercania;                       // Distancias a la cabeza a las que desaparece y a las que se ve entera.
+float _Deriva;
+float _GiroMedio;
+float _Respuesta;
+float _TurbulenciaFina;
+
+uint3 Mezclar(uint3 v)
+{
+    v = v * 1664525u + 1013904223u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    v ^= v >> 16u;
+    v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+    return v;
+}
+
+float3 Azar(uint a, uint b, uint c)
+{
+    return (Mezclar(uint3(a, b, c)) >> 8u) * (1.0 / 16777216.0);
+}
+
+float3 Direccion(float2 u)
+{
+    float z = u.x * 2.0 - 1.0;
+    float r = sqrt(saturate(1.0 - z * z));
+    float s, c;
+    sincos(u.y * TAU, s, c);
+    return float3(r * c, z, r * s);
+}
+
+// Flujo suave sin fuentes ni sumideros (ABC): las partículas no se amontonan con el tiempo.
+float3 Corriente(float3 p)
+{
+    return float3(sin(p.z) + cos(p.y), sin(p.x) + cos(p.z), sin(p.y) + cos(p.x));
+}
+
+float3 PosicionInicial(uint id, uint semilla)
+{
+    float3 u = Azar(id, semilla, 1u);
+    return _Centro + Direccion(u.xy) * (_Radio * pow(u.z, 1.0 / _Reparto));
+}
+
+[numthreads(64, 1, 1)]
+void LimpiarParticulas(uint3 hilo : SV_DispatchThreadID)
+{
+    uint id = hilo.x;
+    if (id >= _MaxParticulas)
+        return;
+    _Dibujo[id].posicion = 0.0;
+    _Dibujo[id].giro = float4(0.0, 0.0, 0.0, 1.0);
+    Estado e = (Estado)0;
+    e.edad = -1.0;
+    _Estado[id] = e;
+}
+
+[numthreads(64, 1, 1)]
+void MoverParticulas(uint3 hilo : SV_DispatchThreadID)
+{
+    uint id = hilo.x;
+    if (id >= _MaxParticulas)
+        return;
+
+    Estado e = _Estado[id];
+    float3 posicion = _Dibujo[id].posicion.xyz;
+
+    if (e.edad < 0.0)
+    {
+        if (_Nacen == 0u)
+            return;
+        uint turno;
+        InterlockedAdd(_Contador[0], 1u, turno);
+        if (turno >= _Nacen)
+            return;
+        e = (Estado)0;
+        e.angulo = Azar(id, _Semilla, 2u).x * TAU;
+        posicion = PosicionInicial(id, _Semilla);
+    }
+
+    float3 fijo = Azar(id, 0u, 3u);         // Azar propio de cada hueco, igual en todos los frames.
+    float3 fijo2 = Azar(id, 0u, 4u);
+
+    // La vida se compara con el valor actual: bajarla desde la Timeline retira partículas ya nacidas.
+    e.edad += _Delta;
+    bool viva = e.edad < _TiempoVida * (1.0 + _VariacionVida * (fijo.x * 2.0 - 1.0));
+    e.escala = saturate(e.escala + (viva ? _Delta / _TiempoCrecer : -_Delta / _TiempoEncoger));
+    if (!viva && e.escala <= 0.0)
+    {
+        e.edad = -1.0;
+        _Estado[id] = e;
+        _Dibujo[id].posicion = 0.0;
+        return;
+    }
+
+    float3 agua = _AguaActiva != 0u ? MuestrearAgua(posicion, _Origen) : 0.0;
+    float rapidezAgua = length(agua);
+    // Remolinos más pequeños que una celda, solo donde el agua está revuelta.
+    agua += Corriente(posicion * 38.0 + _Tiempo * 1.7) * (rapidezAgua * _TurbulenciaFina);
+
+    float3 deriva = Corriente(posicion * 0.9 + float3(0.11, 0.07, -0.09) * _Tiempo) * 0.5
+                  + Corriente(posicion.zxy * 2.7 - float3(0.13, -0.17, 0.10) * _Tiempo) * 0.3;
+    deriva.y += (fijo.y - 0.5) * 0.6;       // Unas flotan y otras se hunden un poco.
+
+    float respuesta = _Respuesta * (0.5 + fijo.z);
+    e.velocidad = lerp(e.velocidad, agua + deriva * _Deriva, 1.0 - exp(-respuesta * _Delta));
+    posicion += e.velocidad * _Delta;
+    e.angulo += ((fijo2.z * 2.0 - 1.0) * _GiroMedio + rapidezAgua * 6.0 * (fijo2.z < 0.5 ? -1.0 : 1.0)) * _Delta;
+    e.angulo = fmod(e.angulo, TAU);
+
+    float3 desdeCentro = posicion - _Centro;
+    float distancia = length(desdeCentro);
+    if (distancia > _Radio)
+    {
+        // Poco fuera: entra por el lado contrario. Muy fuera (el visitante ha cambiado de sitio): se reparte de nuevo.
+        posicion = distancia < _Radio * 1.2
+            ? _Centro - desdeCentro * (0.99 * _Radio / distancia)
+            : PosicionInicial(id, _Semilla);
+        distancia = length(posicion - _Centro);
+        e.velocidad = 0.0;
+    }
+
+    float lado = lerp(_Tamano.x, _Tamano.y, fijo2.x * fijo2.x);
+    lado = max(lado, distancia * _TamanoAngular);       // Más pequeño que un píxel, parpadearía.
+    lado *= smoothstep(0.0, 1.0, e.escala);
+    lado *= smoothstep(_Cercania.x, _Cercania.y, distancia);
+    lado *= 1.0 - smoothstep(0.85, 1.0, distancia / _Radio);
+
+    // Orientación al azar y giro lento alrededor de un eje propio.
+    float3 eje = Direccion(Azar(id, 0u, 5u).xy);
+    float3 normal = Direccion(Azar(id, 0u, 6u).xy);
+    float4 base = normalize(float4(normal.y, -normal.x, 0.0, 1.0001 + normal.z));   // Lleva +Z a «normal».
+    float s, c;
+    sincos(e.angulo * 0.5, s, c);
+    float4 q = float4(eje * s, c);
+    float4 giro = float4(q.w * base.xyz + base.w * q.xyz + cross(q.xyz, base.xyz), q.w * base.w - dot(q.xyz, base.xyz));
+
+    _Estado[id] = e;
+    _Dibujo[id].posicion = float4(posicion, lado);
+    _Dibujo[id].giro = giro;
+}

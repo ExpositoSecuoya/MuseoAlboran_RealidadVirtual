@@ -61,6 +61,12 @@ namespace VR360
             }
         }
 
+        /// <summary>True si el punto es la palma de una mano o un punto extra; false si es una yema.</summary>
+        public bool EsPalma(int indice)
+        {
+            return indice == 0 || indice == Articulaciones.Length || indice >= Articulaciones.Length * 2;
+        }
+
         /// <summary>Olvida las posiciones anteriores, para que la siguiente lectura no cuente como movimiento.</summary>
         public void Olvidar()
         {
