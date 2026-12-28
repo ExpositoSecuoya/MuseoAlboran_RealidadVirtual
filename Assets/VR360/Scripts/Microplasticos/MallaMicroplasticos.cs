@@ -16,10 +16,14 @@ namespace VR360
         {
             public Vector3 posicion;
             public Vector3 normal;
+            public uint tangente;
             public Color32 color;
             public Vector2 uv;
             public Vector2 indice;
         }
+
+        // (1, 0, 0, -1) en SNorm8, como el plano de Unity: la cara delantera mira a -Z.
+        private const uint Tangente = 0x8100007F;
 
         private static readonly Vector2[] Esquinas =
         {
@@ -51,7 +55,8 @@ namespace VR360
                         vertices[v + e] = new Vertice
                         {
                             posicion = new Vector3(Esquinas[e].x - 0.5f, Esquinas[e].y - 0.5f, 0f),
-                            normal = Vector3.forward,
+                            normal = Vector3.back,
+                            tangente = Tangente,
                             color = color,
                             uv = Esquinas[e],
                             indice = new Vector2(particula, 0f)
@@ -74,6 +79,7 @@ namespace VR360
             malla.SetVertexBufferParams(vertices.Length,
                 new VertexAttributeDescriptor(VertexAttribute.Position),
                 new VertexAttributeDescriptor(VertexAttribute.Normal),
+                new VertexAttributeDescriptor(VertexAttribute.Tangent, VertexAttributeFormat.SNorm8, 4),
                 new VertexAttributeDescriptor(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4),
                 new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2),
                 new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 2));

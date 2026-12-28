@@ -68,9 +68,8 @@ float MascaraBorde(float3 uvw)
 float3 MuestrearAgua(float3 posicion, float3 origen)
 {
     float3 uvw = (posicion - origen) / (_Celda * _Resolucion);
-    if (any(uvw < 0.0) || any(uvw > 1.0))
-        return 0.0;
-    return _VelocidadLeer.SampleLevel(sampler_LinearClamp, uvw, 0).xyz;
+    float dentro = all(uvw >= 0.0) && all(uvw <= 1.0) ? 1.0 : 0.0;
+    return _VelocidadLeer.SampleLevel(sampler_LinearClamp, uvw, 0).xyz * dentro;
 }
 
 [numthreads(4, 4, 4)]
@@ -241,6 +240,25 @@ float3 Corriente(float3 p)
     return float3(sin(p.z) + cos(p.y), sin(p.x) + cos(p.z), sin(p.y) + cos(p.x));
 }
 
+// Giro compuesto: primero b y después a.
+float4 Componer(float4 a, float4 b)
+{
+    return float4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz));
+}
+
+// Encara el plano (su cara delantera mira a -Z) hacia la cabeza y lo gira sobre el eje de la vista. Se mira a la
+// cabeza y no a cada ojo: los dos ojos ven el mismo plano, y no se mueve al girar la cabeza. El único punto donde
+// el giro no está definido queda justo debajo del visitante.
+float4 EncararCabeza(float3 desdeCabeza, float angulo)
+{
+    float3 n = desdeCabeza / max(length(desdeCabeza), 1e-4);
+    float4 haciaFuera = normalize(float4(n.z, 0.0, -n.x, 1.0001 + n.y));       // Lleva +Y a n.
+    const float4 zHaciaY = float4(-0.70710678, 0.0, 0.0, 0.70710678);
+    float s, c;
+    sincos(angulo * 0.5, s, c);
+    return Componer(Componer(haciaFuera, zHaciaY), float4(0.0, 0.0, s, c));
+}
+
 float3 PosicionInicial(uint id, uint semilla)
 {
     float3 u = Azar(id, semilla, 1u);
@@ -310,7 +328,7 @@ void MoverParticulas(uint3 hilo : SV_DispatchThreadID)
     float respuesta = _Respuesta * (0.5 + fijo.z);
     e.velocidad = lerp(e.velocidad, agua + deriva * _Deriva, 1.0 - exp(-respuesta * _Delta));
     posicion += e.velocidad * _Delta;
-    e.angulo += ((fijo2.z * 2.0 - 1.0) * _GiroMedio + rapidezAgua * 6.0 * (fijo2.z < 0.5 ? -1.0 : 1.0)) * _Delta;
+    e.angulo += ((fijo2.z * 2.0 - 1.0) * _GiroMedio + rapidezAgua * 2.0 * (fijo2.z < 0.5 ? -1.0 : 1.0)) * _Delta;
     e.angulo = fmod(e.angulo, TAU);
 
     float3 desdeCentro = posicion - _Centro;
@@ -331,16 +349,7 @@ void MoverParticulas(uint3 hilo : SV_DispatchThreadID)
     lado *= smoothstep(_Cercania.x, _Cercania.y, distancia);
     lado *= 1.0 - smoothstep(0.85, 1.0, distancia / _Radio);
 
-    // Orientación al azar y giro lento alrededor de un eje propio.
-    float3 eje = Direccion(Azar(id, 0u, 5u).xy);
-    float3 normal = Direccion(Azar(id, 0u, 6u).xy);
-    float4 base = normalize(float4(normal.y, -normal.x, 0.0, 1.0001 + normal.z));   // Lleva +Z a «normal».
-    float s, c;
-    sincos(e.angulo * 0.5, s, c);
-    float4 q = float4(eje * s, c);
-    float4 giro = float4(q.w * base.xyz + base.w * q.xyz + cross(q.xyz, base.xyz), q.w * base.w - dot(q.xyz, base.xyz));
-
     _Estado[id] = e;
     _Dibujo[id].posicion = float4(posicion, lado);
-    _Dibujo[id].giro = giro;
+    _Dibujo[id].giro = EncararCabeza(posicion - _Centro, e.angulo);
 }

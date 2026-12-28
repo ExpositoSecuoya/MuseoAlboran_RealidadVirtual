@@ -87,7 +87,7 @@ namespace VR360
         [Tooltip("Velocidad de la corriente suave que las mece siempre, en m/s.")]
         [SerializeField, Min(0f)] private float deriva = 0.03f;
 
-        [Tooltip("Giro medio, en grados por segundo.")]
+        [Tooltip("Giro medio sobre el eje de la vista, en grados por segundo. Las partículas siempre miran al visitante.")]
         [SerializeField, Min(0f)] private float giro = 25f;
 
         [Tooltip("Rapidez con la que siguen al agua. Más bajo: van con más retraso, como si pesaran.")]

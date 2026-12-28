@@ -2,7 +2,7 @@
 #define VR360_MICROPLASTICOS_INCLUDED
 
 // Funciones de S_Microplastico. Un Shader Graph propio también sirve para la lista de materiales si usa el nodo
-// «Microplastico» en la posición y la normal de los vértices.
+// «Microplastico» en la posición, la normal y la tangente de los vértices.
 // Los datos los calcula Microplasticos.compute y los envía el componente Microplasticos.
 
 #ifndef SHADERGRAPH_PREVIEW
@@ -21,14 +21,20 @@ float3 MicroplasticoGirar(float3 v, float4 q)
 #endif
 
 // UV1.x: índice de la partícula. La malla se dibuja sin transformar, así que objeto y mundo coinciden.
-void Microplastico_float(float3 PositionOS, float3 NormalOS, float2 UV1, out float3 Position, out float3 Normal)
+// Volumen: curva las normales hacia los bordes para que el plano se ilumine como una lenteja; 0 es plano y 1
+// las inclina 45 grados en el borde.
+void Microplastico_float(float3 PositionOS, float3 NormalOS, float2 UV1, float Volumen,
+    out float3 Position, out float3 Normal, out float3 Tangent)
 {
+    NormalOS = normalize(NormalOS + float3(PositionOS.xy * (2.0 * Volumen), 0.0));
+    Tangent = normalize(float3(1.0, 0.0, 0.0) - NormalOS * NormalOS.x);
     Position = PositionOS;
     Normal = NormalOS;
 #ifndef SHADERGRAPH_PREVIEW
     MicroplasticoDibujo p = _Particulas[(uint)(UV1.x + 0.5)];
     Position = p.posicion.xyz + MicroplasticoGirar(PositionOS * p.posicion.w, p.giro);
     Normal = MicroplasticoGirar(NormalOS, p.giro);
+    Tangent = MicroplasticoGirar(Tangent, p.giro);
 #endif
 }
 
