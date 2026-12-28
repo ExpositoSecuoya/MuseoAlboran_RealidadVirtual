@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 20852098}
   - component: {fileID: 20852099}
   m_Layer: 0
-  m_Name: FloatingItems_Plankton
+  m_Name: Interaccion_Plankton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -207,6 +207,58 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!1 &30554654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 30554656}
+  - component: {fileID: 30554655}
+  m_Layer: 0
+  m_Name: Interaccion_Microplasticos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!320 &30554655
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30554654}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 3abb5b38262dd67439af79f03ffd8fbb, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 1
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: -6841148785034915389, guid: 3abb5b38262dd67439af79f03ffd8fbb, type: 2}
+    value: {fileID: 1480447060}
+  m_ExposedReferences:
+    m_References: []
+--- !u!4 &30554656
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30554654}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1480447061}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &31892112
 GameObject:
   m_ObjectHideFlags: 0
@@ -900,7 +952,7 @@ GameObject:
   - component: {fileID: 263044779}
   - component: {fileID: 263044780}
   m_Layer: 0
-  m_Name: FloatingItems_Peces
+  m_Name: Interaccion_Peces
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1286,6 +1338,16 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!4 &399909126 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2453908687963199984, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+  m_PrefabInstance: {fileID: 2053881629}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &399909127 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3090365601253761274, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+  m_PrefabInstance: {fileID: 2053881629}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &466607455
 GameObject:
   m_ObjectHideFlags: 0
@@ -3841,6 +3903,141 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4442340671046594397, guid: 061a260195d5fa346b982f89a255dc03, type: 3}
   m_PrefabInstance: {fileID: 1443977308}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1480447059
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 30554656}
+    m_Modifications:
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: cabeza
+      value: 
+      objectReference: {fileID: 325119422}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: deriva
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: tamano.x
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: tamano.y
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: respuesta
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: tasaAparicion
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: segundosCrecer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: segundosEncoger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: ajustesAgua.lado
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: materiales.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: puntosExtra.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: 'materiales.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a5f68e37476ceab4397ac73ae9b0e579, type: 2}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: 'materiales.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a5f68e37476ceab4397ac73ae9b0e579, type: 2}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: ajustesAgua.amortiguacion
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: 'puntosExtra.Array.data[0]'
+      value: 
+      objectReference: {fileID: 399909127}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: 'puntosExtra.Array.data[1]'
+      value: 
+      objectReference: {fileID: 399909126}
+    - target: {fileID: 3395383994703827543, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: ajustesAgua.velocidadMaxima
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960342887795776399, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_Name
+      value: PF_Microplasticos
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+--- !u!95 &1480447060 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3854159329749850110, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+  m_PrefabInstance: {fileID: 1480447059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1480447061 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7004910143125091327, guid: 84d5fae9d5432734a868493e1cda7144, type: 3}
+  m_PrefabInstance: {fileID: 1480447059}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1483326529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4043,7 +4240,7 @@ GameObject:
   - component: {fileID: 1558520610}
   - component: {fileID: 1558520611}
   m_Layer: 0
-  m_Name: FloatingItems_Burbujas
+  m_Name: Interaccion_Burbujas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5084,12 +5281,12 @@ GameObject:
   - component: {fileID: 1838713995}
   - component: {fileID: 1838713996}
   m_Layer: 0
-  m_Name: Hexagon_Sphere
+  m_Name: Interaccion_Hexagono
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1838713995
 Transform:
   m_ObjectHideFlags: 0
@@ -10140,3 +10337,4 @@ SceneRoots:
   - {fileID: 263044779}
   - {fileID: 1558520610}
   - {fileID: 1838713995}
+  - {fileID: 30554656}
