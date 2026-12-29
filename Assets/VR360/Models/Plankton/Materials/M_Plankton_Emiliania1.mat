@@ -70,6 +70,7 @@ Material:
     - _CoreNormalStrength: 0.456
     - _CoreStart: 0.469
     - _FadeAlpha: 1
+    - _FadeAlpha_1: 1
     - _Frames: 30
     - _Frequency: 0.2
     - _Intensity: 1

@@ -703,7 +703,7 @@ GameObject:
   - component: {fileID: 3587652958759111}
   - component: {fileID: 2754256061426860502}
   m_Layer: 5
-  m_Name: LanguagePanel
+  m_Name: PF_LanguagePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

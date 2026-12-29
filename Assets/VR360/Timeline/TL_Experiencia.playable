@@ -1067,7 +1067,7 @@ MonoBehaviour:
     m_Start: 306.5
     m_ClipIn: 0
     m_Asset: {fileID: -992289539721759327}
-    m_Duration: 18.23333333333335
+    m_Duration: 21.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -7484478438366628167}
     m_EaseInDuration: 0
@@ -2634,7 +2634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 322.53333333333336
+  m_Time: 324.8
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 4b5e95875f435f54e91401cc1ce83e26, type: 2}
@@ -3505,7 +3505,7 @@ MonoBehaviour:
     m_Start: 314.6
     m_ClipIn: 0
     m_Asset: {fileID: -4494686409619468129}
-    m_Duration: 45
+    m_Duration: 25.69999999999999
     m_TimeScale: 1
     m_ParentTrack: {fileID: -1306152943278608930}
     m_EaseInDuration: 0
@@ -3826,7 +3826,7 @@ MonoBehaviour:
     m_Start: 312.93333333333334
     m_ClipIn: 0
     m_Asset: {fileID: 26713125539656069}
-    m_Duration: 49.866666666666674
+    m_Duration: 29.23333333333335
     m_TimeScale: 1
     m_ParentTrack: {fileID: -460817496025883331}
     m_EaseInDuration: 0
@@ -3923,7 +3923,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
-  m_Name: Experiencia
+  m_Name: TL_Experiencia
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
   m_Version: 0
   m_Tracks:
@@ -7560,7 +7560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: Signal Emitter
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 310.3333333333333
+  m_Time: 308.46666666666664
   m_Retroactive: 0
   m_EmitOnce: 0
   m_Asset: {fileID: 11400000, guid: 95cf77145b3969f45928b23a8f0b42fd, type: 2}

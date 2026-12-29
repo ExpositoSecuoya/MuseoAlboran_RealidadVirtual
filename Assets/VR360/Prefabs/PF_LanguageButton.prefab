@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 7896927376720682784}
   - component: {fileID: 5962430720297429735}
   m_Layer: 5
-  m_Name: LanguageButton
+  m_Name: PF_LanguageButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

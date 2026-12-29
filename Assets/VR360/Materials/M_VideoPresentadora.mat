@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: VideoLineaElastica
-  m_Shader: {fileID: 4800000, guid: 49d92c4e4fde9964596e6cb4b12bf46f, type: 3}
+  m_Name: M_VideoPresentadora
+  m_Shader: {fileID: 4800000, guid: 2fd66069274303c4a9459019511c37e2, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -17,7 +17,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 2986
+  m_CustomRenderQueue: 2990
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
@@ -30,25 +30,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Aspecto: 1
-    - _CirculoEscala: 1
+    - _Cull: 2
     - _Empaquetado: 2
     - _Exposicion: 1
-    - _MedioAncho: 0.04
     - _Opacidad: 1
     - _Premultiplicado: 1
-    - _RadioCirculo: 0
-    - _RadioMira: 0
-    - _Suavidad: 0.004
+    - _RadioMascara: 0.48
+    - _SuavidadMascara: 0.02
     m_Colors:
-    - _CentroCirculo: {r: 0, g: 0, b: 0, a: 0}
-    - _CentroMira: {r: 0, g: 0, b: 0, a: 0}
-    - _CirculoActual: {r: 0, g: 0, b: 0, a: 0}
-    - _CirculoBase: {r: 0, g: 0, b: 0, a: 0}
-    - _LineaFin: {r: 1, g: 1, b: 0, a: 0}
-    - _LineaInicio: {r: 0, g: 0, b: 0, a: 0}
-    - _PlanoArriba: {r: 0, g: 1, b: 0, a: 0}
-    - _PlanoCentro: {r: 0, g: 0, b: 0, a: 0}
-    - _PlanoDerecha: {r: 1, g: 0, b: 0, a: 0}
+    - _CentroMascara: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

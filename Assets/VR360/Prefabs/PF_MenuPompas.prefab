@@ -315,7 +315,7 @@ GameObject:
   - component: {fileID: 5056751669457956723}
   - component: {fileID: 1110005032168069788}
   m_Layer: 0
-  m_Name: MenuPompas
+  m_Name: PF_MenuPompas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

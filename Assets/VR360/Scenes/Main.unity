@@ -3969,15 +3969,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestFloatingItems.FloatingItemsManager
   info: 
   sourceObjects:
+  - {fileID: 747186190}
+  - {fileID: 1544844524}
+  - {fileID: 56653484}
+  - {fileID: 2092772954}
+  - {fileID: 1166839875}
   - {fileID: 492336328}
   - {fileID: 165526620}
   - {fileID: 1381505432}
   - {fileID: 131149026}
-  - {fileID: 1166839875}
   constantSpawn: 1
   spawnCount: 20
   spawnRate: 30
-  maxActiveItems: 100
+  maxActiveItems: 250
   lifetime: 20
   spawnOnAwake: 0
   spawnBoundsExtents: {x: 1.5, y: 1, z: 1.5}

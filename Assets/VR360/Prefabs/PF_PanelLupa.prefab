@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 8912699116083320583}
   - component: {fileID: 2875472008719298322}
   m_Layer: 0
-  m_Name: PanelLupa
+  m_Name: PF_PanelLupa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

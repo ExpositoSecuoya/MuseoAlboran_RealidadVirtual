@@ -7,16 +7,17 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: BanderaCircular
-  m_Shader: {fileID: 4800000, guid: 0f4595df2e361ac45b21b726db49e4c4, type: 3}
+  m_Name: M_VideoPunteroInfinito
+  m_Shader: {fileID: 4800000, guid: 2fd66069274303c4a9459019511c37e2, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _PREMULTIPLICADO_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 2985
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
@@ -29,10 +30,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Aspecto: 1.5
-    - _GrosorAro: 0.08
+    - _AspectoMascara: 1
+    - _Cull: 2
+    - _Empaquetado: 2
+    - _Exposicion: 1
+    - _Infinito: 1
+    - _InvertirMascara: 0
     - _Opacidad: 1
+    - _Premultiplicado: 1
+    - _RadioMascara: 0
+    - _SuavidadMascara: 0.01
     m_Colors:
-    - _ColorAro: {r: 1, g: 1, b: 1, a: 0.85}
+    - _CentroMascara: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _RectUV: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

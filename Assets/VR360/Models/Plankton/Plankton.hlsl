@@ -8,6 +8,14 @@
 //   VAT:   OpenVAT positions (top half of the texture, one column per vertex in UV1.x), blending two frames.
 // Amplitude is in world metres. The normal is left as modelled.
 
+// Only for code editors such as Visual Studio, which do not know Unity's names and mark them as errors.
+// Unity always defines UNITY_VERSION, so it never compiles this block.
+#ifndef UNITY_VERSION
+struct UnityTexture2D { Texture2D tex; SamplerState samplerstate; };
+#define SAMPLE_TEXTURE2D_LOD(tex, smp, uv, lod) tex.SampleLevel(smp, uv, lod)
+float4x4 GetObjectToWorldMatrix() { return float4x4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); }
+#endif
+
 #define PLANKTON_TWO_PI 6.28318530718
 #define PLANKTON_VAT_FPS 30.0
 

@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 6380368592999750574}
   - component: {fileID: 893936829351790757}
   m_Layer: 0
-  m_Name: Pompa
+  m_Name: PF_Pompa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

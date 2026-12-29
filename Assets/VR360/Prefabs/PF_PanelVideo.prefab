@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 476942667806555521}
   - component: {fileID: 6009410150809799700}
   m_Layer: 0
-  m_Name: PanelVideo
+  m_Name: PF_PanelVideo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
