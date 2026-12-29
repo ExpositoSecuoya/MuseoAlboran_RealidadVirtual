@@ -72,10 +72,10 @@ Material:
     - _XRMotionVectorsPass: 1
     m_Colors:
     - _BodyAxis: {r: 0, g: 1, b: 0, a: 0}
-    - _CoreColor: {r: 0, g: 0.56572837, b: 0.70141065, a: 1}
-    - _RimColor: {r: 0.6012433, g: 0.7673756, b: 0.79773766, a: 1}
-    - _VATMax: {r: -0.2, g: 0.2, b: 0.1, a: 0}
-    - _VATMin: {r: 0.2, g: -0.2, b: -0.1, a: 0}
+    - _CoreColor: {r: 0.07994133, g: 0.59119487, b: 0.5770251, a: 1}
+    - _RimColor: {r: 0.6, g: 0.79607844, b: 0.74896944, a: 1}
+    - _VATMax: {r: -3.464047, g: 1.732023, b: -3.464047, a: 0}
+    - _VATMin: {r: 3.464047, g: -1.732023, b: 3.464047, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7342906291230822949

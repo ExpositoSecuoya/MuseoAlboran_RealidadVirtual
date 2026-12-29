@@ -2,7 +2,8 @@
 #define VR360_PLANKTON_INCLUDED
 
 // Vertex animation of S_Plankton. The Animation Mode keyword of the material picks one:
-//   Sway:  bends along object Z following UV1.x (0-1 along the body), plus a slight twist around BodyAxis.
+//   Sway:  bends sideways following UV1.x (0-1 along the body), plus a slight twist around BodyAxis.
+//          The bend goes along object Z, or along object Y when the body itself lies along Z.
 //   Pulse: swells along the normal.
 //   VAT:   OpenVAT positions (top half of the texture, one column per vertex in UV1.x), blending two frames.
 // Amplitude is in world metres. The normal is left as modelled.
@@ -21,7 +22,9 @@ float3 PlanktonVatOffset(UnityTexture2D vat, float2 uv, float frame, float resol
 {
     float2 rowUV = float2(uv.x, uv.y - frame / resolutionY);
     float3 packed = SAMPLE_TEXTURE2D_LOD(vat.tex, vat.samplerstate, rowUV, 0).rgb;
-    return lerp(vatMin, vatMax, packed) * 0.01; // OpenVAT stores centimetres
+    // The texture is in Blender axes (Z up) and the meshes in Unity axes (Y up): Unity = (-X, Z, -Y).
+    // The swizzle swaps Y and Z here; the signs and the model scale are in VATMin and VATMax.
+    return lerp(vatMin, vatMax, packed.rbg) * 0.01;
 }
 
 void PlanktonAnimation_float(float3 PositionOS, float3 NormalOS, float2 UV1, float Time,
@@ -61,7 +64,8 @@ void PlanktonAnimation_float(float3 PositionOS, float3 NormalOS, float2 UV1, flo
 
     // C-shaped bend plus a weaker S-shaped one out of step, so it never stops flat.
     float bend = (along * along - 0.333) * sine + 0.35 * sin(along * 3.14159265) * cosine;
-    Position.z += Amplitude * bend / objectScale;
+    float3 bendAxis = abs(axis.z) > 0.7072 ? float3(0, 1, 0) : float3(0, 0, 1);
+    Position += bendAxis * (Amplitude * bend / objectScale);
 #endif
 
     Position *= saturate(FadeAlpha);
