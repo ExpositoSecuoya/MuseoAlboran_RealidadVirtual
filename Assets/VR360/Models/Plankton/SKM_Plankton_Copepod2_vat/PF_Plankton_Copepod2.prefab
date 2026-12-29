@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6386791818382007756}
   - component: {fileID: 5624484748066629501}
   m_Layer: 0
-  m_Name: SKM_Plankton_Copepod2
+  m_Name: PF_Plankton_Copepod2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

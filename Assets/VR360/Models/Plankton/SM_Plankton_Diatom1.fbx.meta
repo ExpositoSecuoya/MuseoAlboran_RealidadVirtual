@@ -3,7 +3,12 @@ guid: 9d81d38f8a0c8ed4a8d5a0a041c7cf4a
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Plankton
+    second: {fileID: 2100000, guid: d0ff38ffd9180fd4d978da0f64b796fa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

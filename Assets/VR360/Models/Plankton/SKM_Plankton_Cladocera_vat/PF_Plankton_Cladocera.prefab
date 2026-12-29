@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8589251670981591334}
   - component: {fileID: 530258957698564137}
   m_Layer: 0
-  m_Name: SKM_Plankton_Cladocera
+  m_Name: PF_Plankton_Cladocera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

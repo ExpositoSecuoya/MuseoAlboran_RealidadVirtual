@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-236596793648854462
+--- !u!114 &-8388934615830272759
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20,39 +20,34 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SKM_Plankton_Siphonophore_mat
-  m_Shader: {fileID: -6465566751694194690, guid: e10678cc326f7ea47b9402ba0013aaa3, type: 3}
+  m_Name: M_Plankton_Cladocera
+  m_Shader: {fileID: -6465566751694194690, guid: 00655ef3321faee4ba736dc083849165, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
-  - _RECEIVE_SHADOWS_OFF
-  - _SURFACE_TYPE_TRANSPARENT
+  - _ANIMATION_MODE_VAT
   m_InvalidKeywords: []
-  m_LightmapFlags: 2
-  m_EnableInstancingVariants: 1
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
-  stringTagMap:
-    RenderType: Transparent
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  - DepthOnly
-  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _Texture2D:
-        m_Texture: {fileID: 0}
+    - _MainTexture:
+        m_Texture: {fileID: 2800000, guid: 4e13bd7544ba1824b8dc2c732dd66741, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _openVAT_main:
-        m_Texture: {fileID: 2800000, guid: 425163685c2f77648ac03bdb13ebbc21, type: 3}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: f0d8f571790462d4388989967a96f5c4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _openVAT_nrml:
-        m_Texture: {fileID: 0}
+    - _VATPositions:
+        m_Texture: {fileID: 2800000, guid: a33a86dfa841c1b4b80c30787740129f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -69,37 +64,30 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AlphaClip: 0
-    - _AlphaToMask: 0
-    - _Blend: 0
-    - _BlendModePreserveSpecular: 1
-    - _CastShadows: 0
-    - _Cull: 2
-    - _DstBlend: 10
-    - _DstBlendAlpha: 10
-    - _Metallic: 0
+    - _ANIMATION_MODE: 2
+    - _Amplitude: 0.02
+    - _CoreNormalStrength: 1
+    - _CoreStart: 0.6
+    - _FadeAlpha: 1
+    - _Frames: 30
+    - _Frequency: 0.2
+    - _Intensity: 1
+    - _NormalStrength: 0.5
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _ReceiveShadows: 0
-    - _Smoothness: 0
-    - _SrcBlend: 1
-    - _SrcBlendAlpha: 1
-    - _Surface: 1
-    - _UsePackedNormals: 1
-    - _UseTIme: 1
-    - _WorkflowMode: 1
+    - _ResolutionY: 60
+    - _RimPosition: 0.35
+    - _RimWidth: 0.3
+    - _Speed: 1
+    - _TextureStrength: 0.9
+    - _Twist: 0.15
+    - _USE_NORMAL_MAP: 0
     - _XRMotionVectorsPass: 1
-    - _ZTest: 4
-    - _ZWrite: 0
-    - _ZWriteControl: 0
-    - _exaggeration: 0
-    - _frame: 0
-    - _frames: 30
-    - _resolutionY: 64
-    - _speed: 1
     m_Colors:
-    - _Basecolor: {r: 0, g: 0, b: 0, a: 0}
-    - _maxValues: {r: -0.2, g: 0.2, b: 0.1, a: 0}
-    - _minValues: {r: 0.3, g: -0.1, b: -0.1, a: 0}
+    - _BodyAxis: {r: 0, g: 1, b: 0, a: 0}
+    - _CoreColor: {r: 0, g: 0.56572837, b: 0.70141065, a: 1}
+    - _RimColor: {r: 0.6012433, g: 0.7673756, b: 0.79773766, a: 1}
+    - _VATMax: {r: -0.1, g: 0.2, b: 0.1, a: 0}
+    - _VATMin: {r: 0.1, g: -0.1, b: -0.3, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
