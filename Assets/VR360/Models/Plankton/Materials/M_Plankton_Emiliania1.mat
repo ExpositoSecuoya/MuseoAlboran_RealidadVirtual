@@ -66,7 +66,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _ANIMATION_MODE: 1
-    - _Amplitude: 0.008
+    - _Amplitude: 0.001
     - _CoreNormalStrength: 0.456
     - _CoreStart: 0.469
     - _FadeAlpha: 1
@@ -86,7 +86,7 @@ Material:
     - _USE_NORMAL_MAP: 1
     - _XRMotionVectorsPass: 1
     m_Colors:
-    - _BodyAxis: {r: 0, g: 1, b: 0, a: 0}
+    - _BodyAxis: {r: 1, g: 0, b: 1, a: 0}
     - _CoreColor: {r: 0, g: 0.56572837, b: 0.70141065, a: 1}
     - _RimColor: {r: 0.6012433, g: 0.7673756, b: 0.79773766, a: 1}
     - _VATMax: {r: 0, g: 0, b: 0, a: 0}
