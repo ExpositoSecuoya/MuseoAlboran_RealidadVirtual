@@ -25,24 +25,29 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Entorno:
-        m_Texture: {fileID: 8400000, guid: b08618cea709e004da6a8684a0031dac, type: 2}
+        m_Texture: {fileID: 2800000, guid: 77a310c46ea7ca546bec2f09007e2dbf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AnchoDedo: 30
     - _AnchuraBorde: 5
     - _Brillo: 0.15
+    - _BrilloDedo: 1.5
     - _BrilloSecundario: 0
     - _CaraInterior: 0.4
     - _Cuerpo: 0.85
+    - _CuerpoSoloBorde: 0
     - _Deformacion: 0.05
     - _EscalaFranjas: 1.2
     - _EscalaRelieve: 16.3
     - _ExposicionEntorno: 1
     - _Fase: 0
     - _FrecuenciaDeformacion: 2.5
+    - _HundimientoDedo: 0.12
     - _IntensidadBorde: 0.6
     - _Iridiscencia: 0.08
+    - _Lechoso: 0
     - _Opacidad: 1
     - _OpacidadCentro: 0.02
     - _Reflejo: 0.9
@@ -59,5 +64,7 @@ Material:
     m_Colors:
     - _ColorBorde: {r: 0.7, g: 0.86, b: 1, a: 1}
     - _ColorCuerpo: {r: 0.9, g: 0.96, b: 1, a: 1}
+    - _ColorLechoso: {r: 0.92, g: 0.96, b: 1, a: 1}
+    - _PuntoDedo: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
